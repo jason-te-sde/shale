@@ -36,7 +36,9 @@ too.
 
 **The compiler.** Ubuntu 24.04's clang 18 with libstdc++, `CC=clang-18` and `CXX=clang++-18`, for LevelDB
 and for both shale builds. The M2 used Apple clang 21 with libc++; the two are compilers of the same
-family at different versions, with different standard libraries.
+family at different versions, with different standard libraries. CMake is 4.4.3, the M2's version, installed
+from PyPI (`uv tool install cmake==4.4.3`) for every build on the machine: the Droplet is shared with quarry's
+session, whose Arrow build needs a newer CMake than Ubuntu 24.04's 3.28.3. Ninja is Ubuntu's.
 
 **LevelDB 1.23** is built from source, because Ubuntu's package is not built with the flags of a CMake
 Release build: the tag `1.23` of `https://github.com/google/leveldb`, which must be commit
