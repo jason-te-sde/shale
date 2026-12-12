@@ -1,0 +1,1014 @@
+Evidence of the Linux x86 session of 2026-12-12, in the order of section 4 of
+2026-12-linux-c4-protocol.md. Paths under the scratch directory are written as $WORK.
+
+1. The record of section 3 (record.sh)
+------------------------------------
+== date
+2026-12-12 05:52:34 UTC
+== lscpu
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           40 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  4
+On-line CPU(s) list:                     0-3
+Vendor ID:                               GenuineIntel
+BIOS Vendor ID:                          QEMU
+Model name:                              Intel(R) Xeon(R) Platinum 8168 CPU @ 2.70GHz
+BIOS Model name:                         pc-i440fx-6.1  CPU @ 2.0GHz
+BIOS CPU family:                         1
+CPU family:                              6
+Model:                                   85
+Thread(s) per core:                      1
+Core(s) per socket:                      4
+Socket(s):                               1
+Stepping:                                4
+BogoMIPS:                                5387.34
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology cpuid tsc_known_freq pni pclmulqdq vmx ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault pti ssbd ibrs ibpb tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap clflushopt clwb avx512cd avx512bw avx512vl xsaveopt xsavec xgetbv1 arat vnmi pku ospke md_clear
+Virtualization:                          VT-x
+Hypervisor vendor:                       KVM
+Virtualization type:                     full
+L1d cache:                               128 KiB (4 instances)
+L1i cache:                               128 KiB (4 instances)
+L2 cache:                                16 MiB (4 instances)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-3
+Vulnerability Gather data sampling:      Unknown: Dependent on hypervisor status
+Vulnerability Indirect target selection: Mitigation; Aligned branch/return thunks
+Vulnerability Itlb multihit:             KVM: Mitigation: VMX disabled
+Vulnerability L1tf:                      Mitigation; PTE Inversion; VMX conditional cache flushes, SMT disabled
+Vulnerability Mds:                       Mitigation; Clear CPU buffers; SMT Host state unknown
+Vulnerability Meltdown:                  Mitigation; PTI
+Vulnerability Mmio stale data:           Vulnerable: Clear CPU buffers attempted, no microcode; SMT Host state unknown
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Mitigation; IBRS
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; IBRS; IBPB conditional; STIBP disabled; RSB filling; PBRSB-eIBRS Not affected; BHI SW loop, KVM SW loop
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+== nproc
+4
+== memory
+MemTotal:        8131776 kB
+SwapTotal:             0 kB
+== /etc/os-release
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+== uname -srm
+Linux 6.8.0-149-generic x86_64
+== the filesystem of $WORK
+TARGET SOURCE    FSTYPE OPTIONS
+/      /dev/vda1 ext4   rw,relatime,discard,errors=remount-ro,commit=30
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda1        48G  4.1G   44G   9% /
+== disks
+NAME     SIZE TYPE ROTA MODEL MOUNTPOINT
+vda       50G disk    1       
+├─vda1    49G part    1       /
+├─vda14    4M part    1       
+├─vda15  106M part    1       /boot/efi
+└─vda16  913M part    1       /boot
+vdb      488K disk    1       
+== compilers
+Ubuntu clang version 18.1.3 (1ubuntu1)
+Target: x86_64-pc-linux-gnu
+Thread model: posix
+InstalledDir: /usr/bin
+Ubuntu clang version 18.1.3 (1ubuntu1)
+Target: x86_64-pc-linux-gnu
+Thread model: posix
+InstalledDir: /usr/bin
+== cmake
+cmake version 4.4.3
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+== ninja
+1.11.1
+== LevelDB
+commit 99b3c03b3284f5886f9ef9a4ef703d57373e61be
+	linux-vdso.so.1 (0x00007ffcb9be8000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x000075b0e8c00000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000075b0e8edb000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x000075b0e8ead000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000075b0e8800000)
+	/lib64/ld-linux-x86-64.so.2 (0x000075b0e900e000)
+== shale_bench (final)
+	linux-vdso.so.1 (0x00007ffeb974b000)
+	libleveldb.so.1 => $WORK/leveldb-1.23/lib/libleveldb.so.1 (0x00007b0d1cd31000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007b0d1ca00000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007b0d1c917000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007b0d1ccfd000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007b0d1c600000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007b0d1ce0d000)
+== services running
+cron.service               loaded active running Regular background program processing daemon
+dbus.service               loaded active running D-Bus System Message Bus
+droplet-agent.service      loaded active running The DigitalOcean Droplet Agent
+getty@tty1.service         loaded active running Getty on tty1
+ModemManager.service       loaded active running Modem Manager
+multipathd.service         loaded active running Device-Mapper Multipath Device Controller
+polkit.service             loaded active running Authorization Manager
+rsyslog.service            loaded active running System Logging Service
+serial-getty@ttyS0.service loaded active running Serial Getty on ttyS0
+ssh.service                loaded active running OpenBSD Secure Shell server
+systemd-journald.service   loaded active running Journal Service
+systemd-logind.service     loaded active running User Login Management
+systemd-networkd.service   loaded active running Network Configuration
+systemd-resolved.service   loaded active running Network Name Resolution
+systemd-timesyncd.service  loaded active running Network Time Synchronization
+systemd-udevd.service      loaded active running Rule-based Manager for Device Events and Files
+udisks2.service            loaded active running Disk Manager
+user@0.service             loaded active running User Manager for UID 0
+== timers
+Sat 2026-12-12 06:00:00 UTC      7min Sat 2026-12-12 05:50:01 UTC 2min 33s ago sysstat-collect.timer          sysstat-collect.service
+Sat 2026-12-12 06:05:15 UTC     12min Sat 2026-12-12 05:04:28 UTC    48min ago droplet-agent-update.timer     droplet-agent-update.service
+Sun 2026-12-13 00:00:00 UTC       18h -                                      - dpkg-db-backup.timer           dpkg-db-backup.service
+Sun 2026-12-13 00:00:00 UTC       18h -                                      - logrotate.timer                logrotate.service
+Sun 2026-12-13 00:07:00 UTC       18h -                                      - sysstat-summary.timer          sysstat-summary.service
+Sun 2026-12-13 03:10:38 UTC       21h -                                      - e2scrub_all.timer              e2scrub_all.service
+Sun 2026-12-13 04:55:14 UTC       23h Sat 2026-12-12 04:55:14 UTC    57min ago update-notifier-download.timer update-notifier-download.service
+Sun 2026-12-13 05:05:15 UTC       23h Sat 2026-12-12 05:05:15 UTC    47min ago systemd-tmpfiles-clean.timer   systemd-tmpfiles-clean.service
+Sun 2026-12-13 07:12:39 UTC  1 day 1h -                                      - man-db.timer                   man-db.service
+Mon 2026-12-14 00:43:59 UTC 1 day 18h -                                      - fstrim.timer                   fstrim.service
+Fri 2026-12-18 12:13:50 UTC    6 days -                                      - update-notifier-motd.timer     update-notifier-motd.service
+-                                   - -                                      - apport-autoreport.timer        apport-autoreport.service
+-                                   - -                                      - snapd.snap-repair.timer        snapd.snap-repair.service
+-                                   - -                                      - ua-timer.timer                 ua-timer.service
+== /proc/stat
+cpu  518156 299 23693 942792 10540 0 171 40 0 0
+
+2. The builds ($WORK/builds.txt)
+--------------------------------
+v011 engine 9fefedf0584f6554404ffb89dfa58e350784e39e tools fd45d459ad6f120892e32b8f3ffa98768a1516f3 tools-sha256 ca41f15c4166466c24380f8e865d28444043cbe99cd35dcc0513f9abb990f933 found leveldb 1.23.0 built in 31 s
+final engine fd45d459ad6f120892e32b8f3ffa98768a1516f3 tools fd45d459ad6f120892e32b8f3ffa98768a1516f3 tools-sha256 ca41f15c4166466c24380f8e865d28444043cbe99cd35dcc0513f9abb990f933 found leveldb 1.23.0 built in 33 s
+
+3. LevelDB: commit, and the lines of its configuration that say which libraries it found
+---------------------------------------------------------------------------------------
+commit 99b3c03b3284f5886f9ef9a4ef703d57373e61be (tag 1.23)
+-- The C compiler identification is Clang 18.1.3
+-- The CXX compiler identification is Clang 18.1.3
+-- Looking for unistd.h
+-- Looking for unistd.h - found
+-- Looking for crc32c_value in crc32c
+-- Looking for crc32c_value in crc32c - not found
+-- Looking for snappy_compress in snappy
+-- Looking for snappy_compress in snappy - not found
+-- Looking for malloc in tcmalloc
+-- Looking for malloc in tcmalloc - not found
+-- Looking for fdatasync
+-- Looking for fdatasync - found
+-- Looking for F_FULLFSYNC
+-- Looking for F_FULLFSYNC - not found
+-- Looking for O_CLOEXEC
+-- Looking for O_CLOEXEC - found
+-- Performing Test HAVE_CLANG_THREAD_SAFETY
+-- Performing Test HAVE_CLANG_THREAD_SAFETY - Success
+-- Performing Test LEVELDB_HAVE_NO_MISSING_FIELD_INITIALIZERS
+-- Performing Test LEVELDB_HAVE_NO_MISSING_FIELD_INITIALIZERS - Success
+-- Performing Test HAVE_CXX17_HAS_INCLUDE
+-- Performing Test HAVE_CXX17_HAS_INCLUDE - Success
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Build files have been written to: $WORK/leveldb-src/build
+
+4. The runs, as measure.sh and the driver recorded them
+-------------------------------------------------------
+checks, all passed:
+  the checkout: 5bca349311f74394d4dfcf9dfba350a003b075da, clean
+  the scripts, each the text of its protocol (SHA-256):
+    69fa2958fc64af2fe00f68392fa136161238b7c86de55bb80f253045652f4687  measure.sh
+    8f769b6a62e06af71f54fda044c724f4783d8551c830b70e8cbb2c1bea374da5  driver.sh
+    788e735ed435bdcf41344bb482597f26b87c368e3f72064d36bcb02eb2e21b19  build.sh
+    6e250937b60f90ba5707a7bf2632ce06f51a148f574a019bb7c3eb8b71391ea9  record.sh
+    cc9efd5d944cc52efbd062aa7f499b59b1e1bd35d459bb048bb5f075233bc030  table.py
+  the builds: v011 9fefedf, final fd45d45 (v0.1.2), each with the tools/ of v0.1.2 (SHA-256 ca41f15c4166466c24380f8e865d28444043cbe99cd35dcc0513f9abb990f933, that of 2026-11), LevelDB found
+  LevelDB: commit 99b3c03b3284f5886f9ef9a4ef703d57373e61be (tag 1.23), $WORK/leveldb-1.23/lib/libleveldb.so.1, which links: linux-vdso.so.1 libstdc++.so.6 libm.so.6 libgcc_s.so.1 libc.so.6 /lib64/ld-linux-x86-64.so.2 
+M write shale
+  quiet: load average (1 min) 0.85, no process named ninja, clang, cmake, ctest, ld, ld.*, gcc, g++, cc1, cc1plus, collect2, apt, apt-get, dpkg, unattended-upgr*, quarry, uv, shale_* or fuzz_*, waited 0 s
+  start: 2026-12-12 05:52:35 +0000
+  uptime at start:  05:52:35 up  1:02,  1 user,  load average: 0.85, 0.97, 1.02
+  cpu at start: cpu  518165 299 23708 942843 10540 0 171 40 0 0
+  database: $DB is $WORK/master-shale-made, empty
+  command: $WORK/final/build/tools/shale_bench --engine=shale --benchmarks=fillrandom,overwrite --num=1000000 --repeat=1 --db=$DB --json=docs/benchmarks/2026-12-linux-c4-masters/shale-write.json
+  standard output kept in: $WORK/logs/M_write_shale.stdout
+  exit status: 0
+  end: 2026-12-12 05:52:50 +0000
+  uptime at end:  05:52:50 up  1:02,  2 users,  load average: 0.95, 0.99, 1.02
+  cpu at end: cpu  519573 299 24243 946633 10832 0 181 40 0 0
+
+M open shale
+  quiet: load average (1 min) 0.95, no process named ninja, clang, cmake, ctest, ld, ld.*, gcc, g++, cc1, cc1plus, collect2, apt, apt-get, dpkg, unattended-upgr*, quarry, uv, shale_* or fuzz_*, waited 0 s
+  start: 2026-12-12 05:52:50 +0000
+  uptime at start:  05:52:50 up  1:02,  1 user,  load average: 0.95, 0.99, 1.02
+  cpu at start: cpu  519576 299 24265 946686 10832 0 181 40 0 0
+  database: $DB is $WORK/master-shale, a copy of $WORK/master-shale-made (cp -R), every file read once before the quiet check
+  command: $WORK/final/build/tools/shale_bench --engine=shale --existing_db=overwrite --benchmarks=readseq --num=1000000 --repeat=1 --db=$DB --json=docs/benchmarks/2026-12-linux-c4-masters/shale-open.json
+  standard output kept in: $WORK/logs/M_open_shale.stdout
+  exit status: 0
+  end: 2026-12-12 05:52:51 +0000
+  uptime at end:  05:52:51 up  1:02,  1 user,  load average: 0.95, 0.99, 1.02
+  cpu at end: cpu  519610 299 24271 946808 10833 0 181 40 0 0
+
+M record shale
+  made by: $WORK/final/build/tools/shale_bench --engine=shale
+  files per level: 1/5/50/8/0/0/0 (the tree that readseq left, settled)
+  checksums (sha256sum, kept in $WORK/master-shale.sha256):
+    4c5b57454937a829148e1009867949ead319a74f512d29c4b5b3f82891c44a9f  ./000005.sst
+    fe153b4a8d421ea7790b775ea6058ebed0fb1c940de6cf802b2333953f2d1082  ./000007.sst
+    dcbc7452db466a3590bda2ee611f98fcfeb2c863b292203432154d4d1d44aa2c  ./000009.sst
+    7b349a3b238bb2d0555e1e820cca2463f13b859f03451cf97628d91b63bd9d9d  ./000279.sst
+    9c20cabb542d2d437640cabe0a08ab996ffb6f1cce99e88b682312bd2c269ea2  ./000280.sst
+    ae82b4b2df5d821b867aa64e3088919241a87ea19d51e9932d1fa9cd39649583  ./000312.sst
+    cd59ebdf21d5f51872518c0587d883522512e103abbe5878099b126895e0585e  ./000313.sst
+    79ccae6c0f4f3cddc518013795bdc2342ff09bf4c8db31e920aeb4f10ec7cf6f  ./000314.sst
+    3bfa900c734daf8701d8997f704495034e9edfecc7a824f95f23eb4a19ff881c  ./000317.sst
+    882eb82a98b854c14e04fcf6ac4fdf598d5e196339e3f57740018be6edbf4238  ./000321.sst
+    0bae93aa006fcc6386ad0019a88eca07f9f929a8c3b4a3488100f6ac5f161216  ./000322.sst
+    e232ec4654b889f7f3fc92f13c56a122581a969646308ea5e903e69f1b31f6c7  ./000323.sst
+    a19550ba6fa84fcae3a6d36b68cb8ae79385042810f20d1d7bda473142054851  ./000327.sst
+    c7546c80b403fd1d53cb8912b5574d26f8ea2d11b8f52e2d2906a42548761718  ./000329.sst
+    780d2195d3267e1fbca625c839db882b9970d7891ff95d7254168178883d3b77  ./000335.sst
+    14c89b6005178b99626e2e23bf43227c648bc61cf93a38dfc73633aa7530982b  ./000338.sst
+    9c876082d696f3cc48555d01768762f1f4d508d3ea86e0b35248a83cb6bde507  ./000339.sst
+    ed008995e6ce627d1049227f8c4e4389f64d898ec193ecda252bdffc78689199  ./000340.sst
+    d1f6573eb0fc6814b2b1f48019321b2cc79f73f3aea0c378b76c695fbc7d2fc0  ./000342.sst
+    591c63802a1c5c4630d150aefd819878d7de7974961b32ad5cf04c58ff8614b8  ./000343.sst
+    9b3f57ebcf4a40be6da8e65526813beb44b62a18279892cc37b1002464a35c2b  ./000345.sst
+    66d474acf0dfd97b6c2c898c4f9d153f22d09114d7c88b91dbbba648a15e0472  ./000346.sst
+    f7d0425ea9c7197779c3f0a8993b2535a87c9ca3dc8dc2fe3c26c50b8848200a  ./000348.sst
+    76475b3dee6b9f0fbee0fcaa49268a1dfedbd8d56f90e022673ca72613b7b41a  ./000349.sst
+    ec9e21bf741ba4d5f79fff0bf5119e3fb36a2de909a0cfedd813fe96c74fd590  ./000352.sst
+    13f3e96cf7adb8e805f9ca611575d9ccef89258e21b17eda36a4ddbb05b0930e  ./000353.sst
+    831e28e629d384c03906aadce9c689e4dceb9270458783a52774150affca8098  ./000354.sst
+    20fa5454a4f6bd21746a28cbd58cfe4779eaece73db2e5eee93222baee2f27ae  ./000356.sst
+    ee132b83a634696a355b56d348c5b5081a5d7b0f94187776efa5781845e6a565  ./000357.sst
+    88a4a7bd6c2ebe4810cf57e757c2c37b90114fa7de820dc67dc107ac866098df  ./000360.sst
+    0f7af1f39962b404e0dd9e9188d4956b4dd8e5b691df75e9c15bdaad08f56d3f  ./000361.sst
+    e1d350c27f80d62fe4be0647de9217e08fdea67abd4b0d2de94ec4c67558d4f9  ./000362.sst
+    1de8fb2d9ce407243ddac97437042ce52deca523ce36e8467e2d9cf3f5a3dec7  ./000365.sst
+    5b27c07bb9743ee6d482af2365629a8819e0464417b2c5e69230a9f8dd4fd740  ./000366.sst
+    152fbc6f69a14d8574ac3fc7c72c58e4fa36fc7469cd8767e5dabdec0b691faf  ./000367.sst
+    67db03763b708cbb23221f5933702e6c254725484a711a3f899a9e0363b6d907  ./000370.sst
+    e4e3ede3a5253618da4d3ae7c21915fc84050cb4ca68f9fa539ee55753623b65  ./000371.sst
+    07c197d98eb15de61d34d886fdec1112bfb4c49d489203b00db419d0c5559124  ./000372.sst
+    b4ed5b751e52f8ff51483d83f4cc273fa8b68cc1fbef17687d3e665dcab61ab2  ./000377.sst
+    b3d01f15b14ed35a81a2f4d5ea7e0d3abfd23079e002bafd5f40ba982e7845bd  ./000378.sst
+    fcb72da58ebfae4b86ff699a220233493efc1fa6c4c3d96543e6eae3fafa5789  ./000379.sst
+    c3c69058fa0d9fffbd313c075ff73e5ca0c52867c306522fcae84070c740b4e8  ./000385.sst
+    c91c93e303629a76d1ce616124903ffcabf502e48e162be7bd697bd49edc1b07  ./000386.sst
+    82b2cde1fbdfe39e4e601578d01173f2b293147e3adc79f6f633c27e1aed8b3f  ./000387.sst
+    c28a9cdbe419e7ddd7ec337e9a87a372e166ea183f22993a5c780a038d6051d2  ./000388.sst
+    d654045f7f4fa4d02fb96d90960a832a4a0e214757d2cf2de1728d33e64294af  ./000389.sst
+    abda50b3ef406dddffe47b19e82acfece48693ac1ea4eefcb6123c00bad224e0  ./000390.sst
+    9f1cdac7955369cec9636d71e55c31c8512570c715cd099498fb287eea4601b0  ./000393.sst
+    6ed6f1d5e7dd8bf6c3c8fcf4fad1445c642201f8c21823f2467fd13a7e92a51a  ./000394.sst
+    56f2b713f5ea4790df706eea8b0e200987530dc224396a368cb34df4497a7685  ./000395.sst
+    156d650e3f779a25da3c1ee48bf44848b4951da03414099c3e42f0fbd4306f7e  ./000396.sst
+    7a5866cca4ce6a05dba4474395680a154c2fde1475b923b3522e161272f741eb  ./000398.sst
+    3e976a4e02009e9456e3c3a5f8dc34f842d503650241c8149a4e006d5c8dd2f1  ./000399.sst
+    ecff6e2b3bfdc72bd3f479b2a311a6c141dd977e467724ce7f63ae3b91914027  ./000400.sst
+    6cd14dcaf7b430bacd1132d9a7168cce0f6dcef40523b5f0a25d37686b432f11  ./000403.sst
+    7e6c77516daa7cc6a922fbd353d23d75b2b5d4ec28ea3298578c114ff573cc56  ./000404.sst
+    6875c9a46422a2184d25e1cbcab93a104cf38726c666ba93afef6fcde0b50b68  ./000405.sst
+    1e7ba8be7a8034dc8077f860cb3cb9617c00317b0bafd53bee4ed9f742545d23  ./000406.sst
+    9dee2ff386a4ec17ee29fb1c6df16916f710af9bcdb429bd3294b8417ee56d6c  ./000408.sst
+    e36a26849fe4cf9589f1a1b8723f64c2b45151074fa9c773ab4726d620171190  ./000409.sst
+    e084b707a158f9b5c5fd93bba5c306e7667c070f82cc22d7655fc494c8dc1f5b  ./000410.sst
+    32761a6237beea7ce49cc625b169d02869b187a28a72cd50d3c0baa045e0a7cb  ./000411.sst
+    e05562fbd60bc2f02f595588dcd09e9fce18ee3129a811765d3011ab6f00d6da  ./000412.sst
+    e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./000413.log
+    8110f66b2866eb21d279098353f81588a5e0362660360985b3c0a71e34962efc  ./000414.sst
+    31d69bd2888e71549edc15db58944f4edda92c51c2c5c0c2cc7bce9a834a31cb  ./CURRENT
+    e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./LOCK
+    db19d699782829f60cb414518f1565bd27bac3c3a0373f1918942a580a92f0aa  ./LOG
+    2a2b406556ee1d5f2ca67f152020d59b30f20f68a7c860df3bb75b86774aca4a  ./LOG.old
+    1ffea687d3af9fbb24bbf48c4a85f299d279c2653f2ac93c77edc9227c72299d  ./MANIFEST-000415
+
+M write leveldb
+  quiet: load average (1 min) 0.95, no process named ninja, clang, cmake, ctest, ld, ld.*, gcc, g++, cc1, cc1plus, collect2, apt, apt-get, dpkg, unattended-upgr*, quarry, uv, shale_* or fuzz_*, waited 0 s
+  start: 2026-12-12 05:52:51 +0000
+  uptime at start:  05:52:51 up  1:02,  1 user,  load average: 0.95, 0.99, 1.02
+  cpu at start: cpu  519646 299 24279 946933 10833 0 181 40 0 0
+  database: $DB is $WORK/master-leveldb-made, empty
+  command: $WORK/final/build/tools/shale_bench --engine=leveldb --benchmarks=fillrandom,overwrite --num=1000000 --repeat=1 --db=$DB --json=docs/benchmarks/2026-12-linux-c4-masters/leveldb-write.json
+  standard output kept in: $WORK/logs/M_write_leveldb.stdout
+  exit status: 0
+  end: 2026-12-12 05:53:03 +0000
+  uptime at end:  05:53:03 up  1:02,  1 user,  load average: 1.03, 1.00, 1.03
+  cpu at end: cpu  520648 299 24812 949760 11060 0 195 40 0 0
+
+M open leveldb
+  quiet: load average (1 min) 1.03, no process named ninja, clang, cmake, ctest, ld, ld.*, gcc, g++, cc1, cc1plus, collect2, apt, apt-get, dpkg, unattended-upgr*, quarry, uv, shale_* or fuzz_*, waited 0 s
+  start: 2026-12-12 05:53:03 +0000
+  uptime at start:  05:53:03 up  1:02,  1 user,  load average: 1.03, 1.00, 1.03
+  cpu at start: cpu  520650 299 24834 949832 11060 0 195 40 0 0
+  database: $DB is $WORK/master-leveldb, a copy of $WORK/master-leveldb-made (cp -R), every file read once before the quiet check
+  command: $WORK/final/build/tools/shale_bench --engine=leveldb --existing_db=overwrite --benchmarks=readseq --num=1000000 --repeat=1 --db=$DB --json=docs/benchmarks/2026-12-linux-c4-masters/leveldb-open.json
+  standard output kept in: $WORK/logs/M_open_leveldb.stdout
+  exit status: 0
+  end: 2026-12-12 05:53:03 +0000
+  uptime at end:  05:53:03 up  1:02,  1 user,  load average: 1.03, 1.00, 1.03
+  cpu at end: cpu  520714 299 24845 949968 11070 0 195 40 0 0
+
+M record leveldb
+  made by: $WORK/final/build/tools/shale_bench --engine=leveldb
+  files per level: 0/6/35/67/0/0/0 (the tree that readseq left, settled)
+  checksums (sha256sum, kept in $WORK/master-leveldb.sha256):
+    4bc22ba3cd7341a49ee331bdce904e8256c7d6530334f927f1bd92c0cf4eea12  ./000005.ldb
+    06a3a3e981d4b373160235dc9b992e260ef64620a680c8090755f28b8a7f8508  ./000007.ldb
+    684b76308824427f663cf133361b6ca2b3b20ba6e9b85e3d83d3569c32c0d204  ./000009.ldb
+    f7234560e304d19623e199ad4eac3e77473e6aff426a8c59d7e1157cda649a6d  ./000011.ldb
+    a18f5948001604c571f830baf6f0014acbbe4b77ef0abec2489bd02bc8ef293e  ./000076.ldb
+    a480df6dbbd304a1198874cce41717b812f361a078aa2c09b5da3a4cf0b30d21  ./000077.ldb
+    c7d3f7781acac2df8f709b8584cf93e8d01f7fe78068b6e67b60282b3faee205  ./000078.ldb
+    7ebbbde89445687cf5c42876adc7fee91c34d2c48d67d74ec0ade763cdbf0bcf  ./000079.ldb
+    50ead10c07650ade92412fd9e15196616c535ea4a7985b586ef74104ea08a64f  ./000080.ldb
+    077588032204838729bff2e18ec2f31080a77ced60dbe162c5784a95616617e3  ./000081.ldb
+    1c3210a4b2784be49e3ce5a5d100ed6f53fdc378b2dbf146768a204f5dda7441  ./000082.ldb
+    9b701d1076679734a41a652eda2d49a6ec254abc4452091937c7d0537ddedd70  ./000083.ldb
+    b5ac873611dfcedff5f43dc2c7544dbcdec3b4c05b086f151f6c79d639766233  ./000084.ldb
+    cc824dc0e02e59a6b68ab16772a47b0f8dab91cf3d59b6226f7fa416e964cbf0  ./000085.ldb
+    2afda5e43c13e1321ab2014583b7768000a7ef5a9a99df00c6218a55a27e2e9a  ./000086.ldb
+    0f7923f3c8654f22b963e2980154789629f1f37eb214f9f6cd3456414c14ec4a  ./000087.ldb
+    5033fff394aa885b85c421d68137e1cbc99b5d77884e3d43c4da1ce987759b31  ./000088.ldb
+    cb323ee3ac7d004687f56b5bd80bb7947348296989eaeb0454d4ad1b289b4fc5  ./000089.ldb
+    efa941bcd0d0babe855b5c90795004fd79d0360130bb18a1bb3c6868abc474d3  ./000090.ldb
+    3763ae4780e5e6eb4d4929029614a068e221d5a51ec65be22cd0fc388925d0cd  ./000091.ldb
+    0a91e57c1e295cb6e31831dba1ea3719e88ec9b6454dd7fdb6c41bbf4a3bfeb4  ./000092.ldb
+    2d2dfe069462515e6bf96e213c0913b6f1aec3cd82edbdc72a73e431301f11d9  ./000093.ldb
+    c5f304512f22af07dcf9dcdc65b312f3a218af758884bfb8935798038d60a4ed  ./000094.ldb
+    7c8f32d6c13c1d70fcaa67adb36c1a50ef8fee3d067b1e7816b285746e879bf8  ./000095.ldb
+    b9adc1874bc1b60e4023c13b1d7f6ffc0fe296117050c159ef991992eaef747f  ./000096.ldb
+    231b3dbceb3ad37185ed91eddd2d3336fb5f9e0d443b0c8099d3a23ab8b5e8d1  ./000097.ldb
+    2d385143ef53ad9a664ac79d28d7c88f750f84d753506496af64358c103f966a  ./000098.ldb
+    9cb6d7e7c10921a8be1db9aa82de86dacbc5bcb5b96029abd15be5d86df889bb  ./000099.ldb
+    8a4bcd2c4b16e051c5c42017066a4e6ef66caff4d3af3b68e8abc8ff16b6bf00  ./000100.ldb
+    7a7f10ae931c3fcff9d0be0084b498be018bd0d6421f4d459ee89fcb3c1694b1  ./000101.ldb
+    311ff298a2ddbdf86c37807d622cfdb9ae62c422550d24e9fa540fb00561d881  ./000102.ldb
+    f3e7cee659f6e962e49571aa04953f9f3b846f703f79ea84645f41b3110ee5db  ./000103.ldb
+    989daac1310aa8b8208f2e7a1ada608dcb316887642b1c153d10e0bcab12d98a  ./000104.ldb
+    a370aabb4e8a25799590a7f3de2ca8aec539b7d071af0a6e09eb392699ad590a  ./000105.ldb
+    d423b9402742943d1abb6301b15a41d46a8c090bfef5647663c45d9d112729ec  ./000106.ldb
+    b554ecaa8f6670c1ff4c877ba97a5e54d03f88f656448fb6156ca490278570b5  ./000107.ldb
+    799be15cfdcc9f23249ec77f584197d9f98d69f08aa1b09f1c7bab67a8d4119e  ./000108.ldb
+    298a8635668a4b163dbb1162643315b9fc7bafce468e84d86c8bc2327d799259  ./000109.ldb
+    fa5304698b1e51b2e62804e125aeeea3239d150cc603283de54ad9560ca473d6  ./000110.ldb
+    28bc052a4b11a79ad3bcfb4f6123c47b1222c7734ed532c92e9afd5ddd46f61b  ./000111.ldb
+    98df40d740f8d60dc449927bc45d033b56dedf21e0059182c3dde74caaa73095  ./000112.ldb
+    bedcdcc6600068ca36eaa8fa95f6329aad37972ac2a045ea2995d8615ad5c4ab  ./000113.ldb
+    adff941067575dc8c10336650bc2f526a2214098c696b1b431cc03234f672c36  ./000114.ldb
+    ead8bfb583ab67bdcd9b1798dfa49dae93ef840c6d6394ffe32d4b689d0e995d  ./000115.ldb
+    79798cb494d49314f5db4252ce3e2cbf5e57b17c0bab10e743cb407fce48acb1  ./000116.ldb
+    a07444a6d7e6af23cff7a1b3ed37af379574f4540c06ef0f0fdda11a9784cacb  ./000117.ldb
+    6b28a73068b9c46ee257bf9f3ea5dc89bb26dc9cb2cc85b975ca2cb8dec66513  ./000118.ldb
+    b1e27b06c0bac28af8ad8b566fe4d0781d3c327c6bfa7466842ea92274437488  ./000119.ldb
+    535cce2d49f4cd723cefa9dded9bd3d1f33523a4f4cb774a007d0e178a9d9167  ./000120.ldb
+    9263091f496976de59d88d50cc07506aa74d8cec45d3ca8e5777b4ae0ab9a940  ./000121.ldb
+    82059bd2c34992372fdff1ff28f6ce4314385087dc6609572b47b024f2edf7c8  ./000122.ldb
+    e46969781050abee081a6d8e06156d1f474ad9cd294e2d2892b71da902d2e4f6  ./000123.ldb
+    506ab95975de19d3601da4fff3b3e3c356e2f2c4c5057ff1c3e1abe958982cb9  ./000124.ldb
+    7746f2c49c9376ec7d629c8777fff817ae17bfcef29e70dbb46505ee5f18ccb0  ./000125.ldb
+    90340556bfae7d2e0e7cc0d1b120e4ce817e2b1c1dd6a40a5d67b4ab3fc0b9a5  ./000126.ldb
+    ab047f8af42db37357d7d941e54a471cc04159d20c690b7b1421965524045392  ./000127.ldb
+    1a7d9e884b4f4689a2decb7ce8a4e560e3474cf93563d3819e334be8b81e10cf  ./000128.ldb
+    688353014acd8625862092998a3e4d173977f86a9285c6c38c8275c0129f7139  ./000129.ldb
+    dfe9fd859dc8474a85479bc1b2ae040221ed59f3d15f8b80fad8ad67b6eaaf19  ./000130.ldb
+    baaa9ec48d9164f5288096456ce66604be3a83c2c7dbe02f6d1df19bbacfa082  ./000131.ldb
+    6513d51f80df3d521b3f587fe28ca697324780d1d2a8e6980f9443369576b5e7  ./000132.ldb
+    45e87da12e5f496c1988b84e89644995cb4db210d5bb71f81a217291cba9b7ff  ./000133.ldb
+    f9c5d26b28988d7cc4c268c92f31014181ab1bbf6c0decfde0a5d067b19f40bc  ./000134.ldb
+    5e94cab97d901179f578e057d7231c10bb080dccfccf4e49ab18ffd660429404  ./000135.ldb
+    3e0757cfcc379480b3a6caadaf751dfa357a0c9170e33dbd4c241830d36b2696  ./000136.ldb
+    63fd1818c25b04c79799f9e36c5315eef5c797f431ffc3daaae072a46ce62fdb  ./000137.ldb
+    dedb2342c03451d2d1f1fb444cd4528855224017ab9bee315b78d2343914b20a  ./000138.ldb
+    b417b8d606a01118af78aff3fccdded54fb56722d50c931f95303f035ee0928e  ./000312.ldb
+    bed719842a565e59f49ba3a2ba1a49ef3a2fb047f4fd491c4c242bed5286ff82  ./000313.ldb
+    4a3cf9cf8a558a2a511a72af7061a6e036c3e3a033e609ba66bb42e890d009a2  ./000314.ldb
+    a48fb1ac2f85941808090e6c1c96053285c2005cb90e1bf9cf2980540707aa56  ./000315.ldb
+    83f962a442f6c25153fcc2742518f8eabb5d94fc2cfc503de5040c7cfe7a3cef  ./000319.ldb
+    92d5f7850ceb0a1ffc084fadc517764e1d04ca8066ccafdca29e151ec0b5d0d3  ./000320.ldb
+    b77de115cec8a95b869c94786039463e2411770ca4080b6c3e46fcf88ad9b8ac  ./000347.ldb
+    9e3c3e9352b0af9af78c27aa3969f4d47449b028387e73203ffca8a7bbbade05  ./000348.ldb
+    a4846efd5e5a1a402b00b6b9088b4596df9cce75b6bbdfd62195a1e4b7908e75  ./000349.ldb
+    f51c80d0568fab4d9e9fbd6503213117cfad5d0c125d70695f59dc88873890ca  ./000351.ldb
+    de70af31e8b306977c23a73f19bc456c2348a8e5013388eed2cf9814b55eaee2  ./000354.ldb
+    c0cc9944a686ed7fee9d802a160db55ebf7d33f882a4eb70382059e1a4fcd8d9  ./000355.ldb
+    6230f7bda8d0aa84d613414df61320d839b21642a7bda1a1411a079bbbceccd6  ./000357.ldb
+    15abb23b3e0ea1a1f8923004000cd10e9d49200ac3d8eb8d64f50a4a33adf990  ./000358.ldb
+    06ee3961fc2afb289a6c7f3003d538a58ff5c7878b280180e46a9d17abda8968  ./000360.ldb
+    13d391899b565f7ccfbf86afa6171dac8f0ccc0e09f2729846281d8f3f3b2f50  ./000361.ldb
+    fe8f8d52345950bc1d42b9f920d054de3702e460ad02bed5687a5e60ffcdd89c  ./000362.ldb
+    1490f8b0889ec9fe1b636a3f8db45ea83354cd9c1df84bb27eb5206ca236bbfe  ./000363.ldb
+    8e9a2e8661126d5955b685bd0422e1773a07b4f76b3b310d2eb31a80d5e46091  ./000366.ldb
+    3b7f37aa1001c85e6da9a8b284cf6c9cebba2884fb91025dead690c6313b38c6  ./000367.ldb
+    56e599e1b93bc29855ccf39f15815cf56bfd53a08b9a606771a0c68f8cf7a104  ./000370.ldb
+    732cec86239b767af96866c93be7268b6ffe1e60fed6efc8524e9bf6862c1184  ./000371.ldb
+    ede2f7f264306869b3c40064c6d6c8fa1d918d31ca1d06b4e509e4bb1ad47df1  ./000373.ldb
+    39a39029fe3a9d0264e414f9ac07c886a1c934e3ea343fcf7d379bba80c50d3d  ./000374.ldb
+    e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./000379.log
+    803877d277256c08260a639dc172b380e2d0c5b80c03c362db25f725f2929891  ./000380.ldb
+    ff7835a7f649a795f24f90a13422db6be99679a66e77abf1130988477ae66352  ./000381.ldb
+    7556188c5010ad11aba3d7a49033b36d39096603bcd3c87e8234ecc6bad50a8f  ./000382.ldb
+    03f9c5d609e6c58b1d337611a153131baa8f935e6b897a68f15c2e15b2dc1720  ./000383.ldb
+    7c53de542d24f48a135c0cd64e7815684134c073e450b1e4f7a4765bc8881f61  ./000384.ldb
+    8459748058c477614e6d91d81aca515bc55422fbfc7f9f6dbf932efed39de4ee  ./000389.ldb
+    b286c20e6ac258c0db3680e32e34fea5fe43ae2f5fc9898cbe5f1ddc290a9cc2  ./000390.ldb
+    0d0fc3910d34c30baaec3cbc403a72e0fd1a0e9b1fa7e8b25a161cf438e15d92  ./000391.ldb
+    e11235c3506d0d1dddda17cbc68ee58a9bf7235bfb9b9caa10a5256deadacb53  ./000393.ldb
+    846e02367ce66813f2a50e05b8c0026c2ae718f43252d4653589c99354331851  ./000394.ldb
+    6c4c27758e31e585e4a09ad9bf32e5892a5d9ad330f6b92987fc0997e128b862  ./000397.ldb
+    a0a95d2fd03595c9d803a8704f5dcb067e9b73108e524e99ee4380baef92c8d5  ./000398.ldb
+    238639844ea3984c5f9a008dede4437f1e9f8ac416338b873889510ae725ab40  ./000399.ldb
+    5c371136c94ac1ec395204f5dddd2ce1063ae10cae6653a75b497da582daeeb7  ./000401.ldb
+    d908f477246c4ebf9f2557861e4019fdbf6bf5775ea42cda10dfe81d21900c7d  ./000402.ldb
+    9dc3b42157bc44fd4adb88973b959bdf43e27da4af4bc02a3f382f4c807755eb  ./000403.ldb
+    64b299c392514b4aa8ce006cc8592403fe3e4a96f14a3a0fe74bcbb8d9bdcd1d  ./000404.ldb
+    c11d3efe344e41c6a5fed1d1c3d86fd2434e9aac733bce7585720a371ccf52a3  ./CURRENT
+    e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./LOCK
+    85772dbd54b84e719fd3db66afbf07c5ae805c15c30398ccd1416e6bbfaa9e06  ./LOG
+    d8e3dd8999c3b3acbd59360fc5484629ce2c984c175658be90423998d67ea583  ./LOG.old
+    f8c451a2742828225b5a09283cc728473952a6da79ed8239ed39da64edb731db  ./MANIFEST-000377
+
+A writes v011
+  quiet: load average (1 min) 1.03, no process named ninja, clang, cmake, ctest, ld, ld.*, gcc, g++, cc1, cc1plus, collect2, apt, apt-get, dpkg, unattended-upgr*, quarry, uv, shale_* or fuzz_*, waited 0 s
+  start: 2026-12-12 05:53:04 +0000
+  uptime at start:  05:53:04 up  1:02,  1 user,  load average: 1.03, 1.00, 1.03
+  cpu at start: cpu  520762 299 24855 950138 11070 0 195 40 0 0
+  database: $DB is $WORK/db, empty
+  command: $WORK/v011/build/tools/shale_bench --engine=shale --benchmarks=fillseq,fillrandom,fillsync,overwrite --num=1000000 --repeat=3 --db=$DB --json=docs/benchmarks/2026-12-linux-c4-v011-writes.json
+  standard output kept in: $WORK/logs/A_writes_v011.stdout
+  exit status: 0
+  end: 2026-12-12 05:54:41 +0000
+  uptime at end:  05:54:41 up  1:04,  1 user,  load average: 1.40, 1.16, 1.08
+  cpu at end: cpu  526455 299 26995 976778 15197 0 223 41 0 0
+
+A writes final
+  quiet: load average (1 min) 1.40, no process named ninja, clang, cmake, ctest, ld, ld.*, gcc, g++, cc1, cc1plus, collect2, apt, apt-get, dpkg, unattended-upgr*, quarry, uv, shale_* or fuzz_*, waited 0 s
+  start: 2026-12-12 05:54:41 +0000
+  uptime at start:  05:54:41 up  1:04,  1 user,  load average: 1.40, 1.16, 1.08
+  cpu at start: cpu  526456 299 27001 976799 15197 0 223 41 0 0
+  database: $DB is $WORK/db, empty
+  command: $WORK/final/build/tools/shale_bench --engine=shale --benchmarks=fillseq,fillrandom,fillsync,overwrite --num=1000000 --repeat=3 --db=$DB --json=docs/benchmarks/2026-12-linux-c4-final-writes.json
+  standard output kept in: $WORK/logs/A_writes_final.stdout
+  exit status: 0
+  end: 2026-12-12 05:56:08 +0000
+  uptime at end:  05:56:08 up  1:05,  1 user,  load average: 1.75, 1.35, 1.16
+  cpu at end: cpu  531069 299 29137 1000355 19310 0 250 42 0 0
+
+A writes leveldb
+  quiet: load average (1 min) 1.75, no process named ninja, clang, cmake, ctest, ld, ld.*, gcc, g++, cc1, cc1plus, collect2, apt, apt-get, dpkg, unattended-upgr*, quarry, uv, shale_* or fuzz_*, waited 0 s
+  start: 2026-12-12 05:56:08 +0000
+  uptime at start:  05:56:08 up  1:05,  1 user,  load average: 1.75, 1.35, 1.16
+  cpu at start: cpu  531070 299 29143 1000375 19310 0 250 42 0 0
+  database: $DB is $WORK/db, empty
+  command: $WORK/final/build/tools/shale_bench --engine=leveldb --benchmarks=fillseq,fillrandom,fillsync,overwrite --num=1000000 --repeat=3 --db=$DB --json=docs/benchmarks/2026-12-linux-c4-leveldb-writes.json
+  standard output kept in: $WORK/logs/A_writes_leveldb.stdout
+  exit status: 0
+  end: 2026-12-12 05:57:24 +0000
+  uptime at end:  05:57:24 up  1:07,  1 user,  load average: 1.94, 1.49, 1.22
+  cpu at end: cpu  534594 299 31313 1021219 23244 0 294 44 0 0
+
+A first v011
+  quiet: load average (1 min) 1.94, no process named ninja, clang, cmake, ctest, ld, ld.*, gcc, g++, cc1, cc1plus, collect2, apt, apt-get, dpkg, unattended-upgr*, quarry, uv, shale_* or fuzz_*, waited 0 s
+  start: 2026-12-12 05:57:25 +0000
+  uptime at start:  05:57:25 up  1:07,  1 user,  load average: 1.94, 1.49, 1.22
+  cpu at start: cpu  534596 299 31333 1021284 23244 0 294 44 0 0
+  database: $DB is $WORK/db, a copy of $WORK/master-shale (cp -R), every file read once before the quiet check
+  command: $WORK/v011/build/tools/shale_bench --engine=shale --existing_db=overwrite --benchmarks=readrandom,readmissing,readseq,seekrandom --num=1000000 --repeat=3 --db=$DB --json=docs/benchmarks/2026-12-linux-c4-v011.json
+  standard output kept in: $WORK/logs/A_first_v011.stdout
+  exit status: 0
+  end: 2026-12-12 05:58:46 +0000
+  uptime at end:  05:58:46 up  1:08,  1 user,  load average: 1.24, 1.37, 1.20
+  cpu at end: cpu  540854 299 33266 1045802 23259 0 296 44 0 0
+
+A first final
+  quiet: load average (1 min) 1.24, no process named ninja, clang, cmake, ctest, ld, ld.*, gcc, g++, cc1, cc1plus, collect2, apt, apt-get, dpkg, unattended-upgr*, quarry, uv, shale_* or fuzz_*, waited 0 s
+  start: 2026-12-12 05:58:47 +0000
+  uptime at start:  05:58:47 up  1:08,  1 user,  load average: 1.24, 1.37, 1.20
+  cpu at start: cpu  540856 299 33286 1045864 23259 0 296 44 0 0
+  database: $DB is $WORK/db, a copy of $WORK/master-shale (cp -R), every file read once before the quiet check
+  command: $WORK/final/build/tools/shale_bench --engine=shale --existing_db=overwrite --benchmarks=readrandom,readmissing,readseq,seekrandom --num=1000000 --repeat=3 --db=$DB --json=docs/benchmarks/2026-12-linux-c4-final.json
+  standard output kept in: $WORK/logs/A_first_final.stdout
+  exit status: 0
+  end: 2026-12-12 05:59:59 +0000
+  uptime at end:  05:59:59 up  1:09,  1 user,  load average: 1.07, 1.29, 1.18
+  cpu at end: cpu  546219 299 35145 1067497 23269 0 296 44 0 0
+
+A first leveldb
+  quiet: load average (1 min) 1.07, no process named ninja, clang, cmake, ctest, ld, ld.*, gcc, g++, cc1, cc1plus, collect2, apt, apt-get, dpkg, unattended-upgr*, quarry, uv, shale_* or fuzz_*, waited 0 s
+  start: 2026-12-12 05:59:59 +0000
+  uptime at start:  05:59:59 up  1:09,  1 user,  load average: 1.07, 1.29, 1.18
+  cpu at start: cpu  546221 299 35169 1067575 23269 0 296 44 0 0
+  database: $DB is $WORK/db, a copy of $WORK/master-leveldb (cp -R), every file read once before the quiet check
+  command: $WORK/final/build/tools/shale_bench --engine=leveldb --existing_db=overwrite --benchmarks=readrandom,readmissing,readseq,seekrandom --num=1000000 --repeat=3 --db=$DB --json=docs/benchmarks/2026-12-linux-c4-leveldb.json
+  standard output kept in: $WORK/logs/A_first_leveldb.stdout
+  exit status: 0
+  end: 2026-12-12 06:00:25 +0000
+  uptime at end:  06:00:25 up  1:10,  1 user,  load average: 1.04, 1.26, 1.17
+  cpu at end: cpu  548814 299 35231 1075037 23325 0 303 44 0 0
+
+A compacted v011
+  quiet: load average (1 min) 1.04, no process named ninja, clang, cmake, ctest, ld, ld.*, gcc, g++, cc1, cc1plus, collect2, apt, apt-get, dpkg, unattended-upgr*, quarry, uv, shale_* or fuzz_*, waited 0 s
+  start: 2026-12-12 06:00:25 +0000
+  uptime at start:  06:00:25 up  1:10,  1 user,  load average: 1.04, 1.26, 1.17
+  cpu at start: cpu  548815 299 35250 1075098 23325 0 303 44 0 0
+  database: $DB is $WORK/db, a copy of $WORK/master-shale (cp -R), every file read once before the quiet check
+  command: $WORK/v011/build/tools/shale_bench --engine=shale --existing_db=overwrite --benchmarks=readrandom,readmissing,readseq,seekrandom --num=1000000 --repeat=3 --db=$DB --json=docs/benchmarks/2026-12-linux-c4-v011-compacted.json --compact_before_reads
+  standard output kept in: $WORK/logs/A_compacted_v011.stdout
+  exit status: 0
+  end: 2026-12-12 06:01:24 +0000
+  uptime at end:  06:01:24 up  1:11,  1 user,  load average: 1.01, 1.21, 1.16
+  cpu at end: cpu  553334 299 36575 1092795 23390 0 304 44 0 0
+
+A compacted final
+  quiet: load average (1 min) 1.01, no process named ninja, clang, cmake, ctest, ld, ld.*, gcc, g++, cc1, cc1plus, collect2, apt, apt-get, dpkg, unattended-upgr*, quarry, uv, shale_* or fuzz_*, waited 0 s
+  start: 2026-12-12 06:01:24 +0000
+  uptime at start:  06:01:24 up  1:11,  1 user,  load average: 1.01, 1.21, 1.16
+  cpu at start: cpu  553337 299 36593 1092855 23390 0 304 44 0 0
+  database: $DB is $WORK/db, a copy of $WORK/master-shale (cp -R), every file read once before the quiet check
+  command: $WORK/final/build/tools/shale_bench --engine=shale --existing_db=overwrite --benchmarks=readrandom,readmissing,readseq,seekrandom --num=1000000 --repeat=3 --db=$DB --json=docs/benchmarks/2026-12-linux-c4-final-compacted.json --compact_before_reads
+  standard output kept in: $WORK/logs/A_compacted_final.stdout
+  exit status: 0
+  end: 2026-12-12 06:02:15 +0000
+  uptime at end:  06:02:15 up  1:12,  1 user,  load average: 1.00, 1.18, 1.15
+  cpu at end: cpu  557124 299 37895 1108293 23452 0 304 44 0 0
+
+A compacted leveldb
+  quiet: load average (1 min) 1.00, no process named ninja, clang, cmake, ctest, ld, ld.*, gcc, g++, cc1, cc1plus, collect2, apt, apt-get, dpkg, unattended-upgr*, quarry, uv, shale_* or fuzz_*, waited 0 s
+  start: 2026-12-12 06:02:16 +0000
+  uptime at start:  06:02:16 up  1:12,  1 user,  load average: 1.00, 1.18, 1.15
+  cpu at start: cpu  557125 299 37921 1108370 23452 0 305 44 0 0
+  database: $DB is $WORK/db, a copy of $WORK/master-leveldb (cp -R), every file read once before the quiet check
+  command: $WORK/final/build/tools/shale_bench --engine=leveldb --existing_db=overwrite --benchmarks=readrandom,readmissing,readseq,seekrandom --num=1000000 --repeat=3 --db=$DB --json=docs/benchmarks/2026-12-linux-c4-leveldb-compacted.json --compact_before_reads
+  standard output kept in: $WORK/logs/A_compacted_leveldb.stdout
+  exit status: 0
+  end: 2026-12-12 06:02:43 +0000
+  uptime at end:  06:02:43 up  1:12,  1 user,  load average: 1.00, 1.16, 1.15
+  cpu at end: cpu  559756 299 37982 1116600 23511 0 310 44 0 0
+
+B first r1 v011
+  quiet: load average (1 min) 1.00, no process named ninja, clang, cmake, ctest, ld, ld.*, gcc, g++, cc1, cc1plus, collect2, apt, apt-get, dpkg, unattended-upgr*, quarry, uv, shale_* or fuzz_*, waited 0 s
+  start: 2026-12-12 06:02:43 +0000
+  uptime at start:  06:02:43 up  1:12,  1 user,  load average: 1.00, 1.16, 1.15
+  cpu at start: cpu  559758 299 38002 1116661 23511 0 310 44 0 0
+  database: $DB is $WORK/db, a copy of $WORK/master-shale (cp -R), every file read once before the quiet check
+  command: $WORK/v011/build/tools/shale_bench --engine=shale --existing_db=overwrite --benchmarks=readrandom,readmissing,readseq,seekrandom --num=1000000 --repeat=3 --db=$DB --json=docs/benchmarks/2026-12-linux-c4-reads/v011-first-1.json
+  standard output kept in: $WORK/logs/B_first_r1_v011.stdout
+  exit status: 0
+  end: 2026-12-12 06:04:05 +0000
+  uptime at end:  06:04:05 up  1:13,  1 user,  load average: 1.00, 1.12, 1.13
+  cpu at end: cpu  566011 299 39896 1141068 23521 0 310 44 0 0
+
+B first r1 final
+  quiet: load average (1 min) 1.00, no process named ninja, clang, cmake, ctest, ld, ld.*, gcc, g++, cc1, cc1plus, collect2, apt, apt-get, dpkg, unattended-upgr*, quarry, uv, shale_* or fuzz_*, waited 0 s
+  start: 2026-12-12 06:04:05 +0000
+  uptime at start:  06:04:05 up  1:13,  1 user,  load average: 1.00, 1.12, 1.13
+  cpu at start: cpu  566013 299 39915 1141129 23521 0 310 44 0 0
+  database: $DB is $WORK/db, a copy of $WORK/master-shale (cp -R), every file read once before the quiet check
+  command: $WORK/final/build/tools/shale_bench --engine=shale --existing_db=overwrite --benchmarks=readrandom,readmissing,readseq,seekrandom --num=1000000 --repeat=3 --db=$DB --json=docs/benchmarks/2026-12-linux-c4-reads/final-first-1.json
+  standard output kept in: $WORK/logs/B_first_r1_final.stdout
+  exit status: 0
+  end: 2026-12-12 06:05:18 +0000
+  uptime at end:  06:05:18 up  1:15,  1 user,  load average: 1.00, 1.09, 1.12
+  cpu at end: cpu  571413 299 41791 1162918 23532 0 310 45 0 0
+
+B first r1 leveldb
+  quiet: load average (1 min) 1.00, no process named ninja, clang, cmake, ctest, ld, ld.*, gcc, g++, cc1, cc1plus, collect2, apt, apt-get, dpkg, unattended-upgr*, quarry, uv, shale_* or fuzz_*, waited 0 s
+  start: 2026-12-12 06:05:18 +0000
+  uptime at start:  06:05:18 up  1:15,  1 user,  load average: 1.00, 1.09, 1.12
+  cpu at start: cpu  571415 299 41816 1162996 23532 0 310 45 0 0
+  database: $DB is $WORK/db, a copy of $WORK/master-leveldb (cp -R), every file read once before the quiet check
+  command: $WORK/final/build/tools/shale_bench --engine=leveldb --existing_db=overwrite --benchmarks=readrandom,readmissing,readseq,seekrandom --num=1000000 --repeat=3 --db=$DB --json=docs/benchmarks/2026-12-linux-c4-reads/leveldb-first-1.json
+  standard output kept in: $WORK/logs/B_first_r1_leveldb.stdout
+  exit status: 0
+  end: 2026-12-12 06:05:44 +0000
+  uptime at end:  06:05:44 up  1:15,  1 user,  load average: 1.00, 1.08, 1.11
+  cpu at end: cpu  574060 299 41891 1170440 23587 0 311 45 0 0
+
+B compacted r1 v011
+  quiet: load average (1 min) 1.00, no process named ninja, clang, cmake, ctest, ld, ld.*, gcc, g++, cc1, cc1plus, collect2, apt, apt-get, dpkg, unattended-upgr*, quarry, uv, shale_* or fuzz_*, waited 0 s
+  start: 2026-12-12 06:05:44 +0000
+  uptime at start:  06:05:44 up  1:15,  1 user,  load average: 1.00, 1.08, 1.11
+  cpu at start: cpu  574062 299 41910 1170500 23587 0 311 45 0 0
+  database: $DB is $WORK/db, a copy of $WORK/master-shale (cp -R), every file read once before the quiet check
+  command: $WORK/v011/build/tools/shale_bench --engine=shale --existing_db=overwrite --benchmarks=readrandom,readmissing,readseq,seekrandom --num=1000000 --repeat=3 --db=$DB --json=docs/benchmarks/2026-12-linux-c4-reads/v011-compacted-1.json --compact_before_reads
+  standard output kept in: $WORK/logs/B_compacted_r1_v011.stdout
+  exit status: 0
+  end: 2026-12-12 06:06:43 +0000
+  uptime at end:  06:06:43 up  1:16,  1 user,  load average: 1.00, 1.06, 1.10
+  cpu at end: cpu  578572 299 43245 1188210 23651 0 312 45 0 0
+
+B compacted r1 final
+  quiet: load average (1 min) 1.00, no process named ninja, clang, cmake, ctest, ld, ld.*, gcc, g++, cc1, cc1plus, collect2, apt, apt-get, dpkg, unattended-upgr*, quarry, uv, shale_* or fuzz_*, waited 0 s
+  start: 2026-12-12 06:06:43 +0000
+  uptime at start:  06:06:43 up  1:16,  1 user,  load average: 1.00, 1.06, 1.10
+  cpu at start: cpu  578574 299 43264 1188270 23651 0 312 45 0 0
+  database: $DB is $WORK/db, a copy of $WORK/master-shale (cp -R), every file read once before the quiet check
+  command: $WORK/final/build/tools/shale_bench --engine=shale --existing_db=overwrite --benchmarks=readrandom,readmissing,readseq,seekrandom --num=1000000 --repeat=3 --db=$DB --json=docs/benchmarks/2026-12-linux-c4-reads/final-compacted-1.json --compact_before_reads
+  standard output kept in: $WORK/logs/B_compacted_r1_final.stdout
+  exit status: 0
+  end: 2026-12-12 06:07:34 +0000
+  uptime at end:  06:07:34 up  1:17,  1 user,  load average: 1.00, 1.05, 1.09
+  cpu at end: cpu  582319 299 44541 1203526 23721 0 313 45 0 0
+
+B compacted r1 leveldb
+  quiet: load average (1 min) 1.00, no process named ninja, clang, cmake, ctest, ld, ld.*, gcc, g++, cc1, cc1plus, collect2, apt, apt-get, dpkg, unattended-upgr*, quarry, uv, shale_* or fuzz_*, waited 0 s
+  start: 2026-12-12 06:07:34 +0000
+  uptime at start:  06:07:34 up  1:17,  1 user,  load average: 1.00, 1.05, 1.09
+  cpu at start: cpu  582320 299 44565 1203602 23721 0 313 45 0 0
+  database: $DB is $WORK/db, a copy of $WORK/master-leveldb (cp -R), every file read once before the quiet check
+  command: $WORK/final/build/tools/shale_bench --engine=leveldb --existing_db=overwrite --benchmarks=readrandom,readmissing,readseq,seekrandom --num=1000000 --repeat=3 --db=$DB --json=docs/benchmarks/2026-12-linux-c4-reads/leveldb-compacted-1.json --compact_before_reads
+  standard output kept in: $WORK/logs/B_compacted_r1_leveldb.stdout
+  exit status: 0
+  end: 2026-12-12 06:08:01 +0000
+  uptime at end:  06:08:01 up  1:17,  1 user,  load average: 1.00, 1.05, 1.09
+  cpu at end: cpu  584889 299 44628 1211656 23779 0 315 45 0 0
+
+B first r2 leveldb
+  quiet: load average (1 min) 1.00, no process named ninja, clang, cmake, ctest, ld, ld.*, gcc, g++, cc1, cc1plus, collect2, apt, apt-get, dpkg, unattended-upgr*, quarry, uv, shale_* or fuzz_*, waited 0 s
+  start: 2026-12-12 06:08:01 +0000
+  uptime at start:  06:08:01 up  1:17,  1 user,  load average: 1.00, 1.05, 1.09
+  cpu at start: cpu  584892 299 44651 1211733 23779 0 315 45 0 0
+  database: $DB is $WORK/db, a copy of $WORK/master-leveldb (cp -R), every file read once before the quiet check
+  command: $WORK/final/build/tools/shale_bench --engine=leveldb --existing_db=overwrite --benchmarks=readrandom,readmissing,readseq,seekrandom --num=1000000 --repeat=3 --db=$DB --json=docs/benchmarks/2026-12-linux-c4-reads/leveldb-first-2.json
+  standard output kept in: $WORK/logs/B_first_r2_leveldb.stdout
+  exit status: 0
+  end: 2026-12-12 06:08:27 +0000
+  uptime at end:  06:08:27 up  1:18,  1 user,  load average: 1.06, 1.06, 1.09
+  cpu at end: cpu  587484 299 44713 1219121 23835 0 318 45 0 0
+
+B first r2 final
+  quiet: load average (1 min) 1.06, no process named ninja, clang, cmake, ctest, ld, ld.*, gcc, g++, cc1, cc1plus, collect2, apt, apt-get, dpkg, unattended-upgr*, quarry, uv, shale_* or fuzz_*, waited 0 s
+  start: 2026-12-12 06:08:27 +0000
+  uptime at start:  06:08:27 up  1:18,  1 user,  load average: 1.06, 1.06, 1.09
+  cpu at start: cpu  587485 299 44732 1219182 23835 0 318 45 0 0
+  database: $DB is $WORK/db, a copy of $WORK/master-shale (cp -R), every file read once before the quiet check
+  command: $WORK/final/build/tools/shale_bench --engine=shale --existing_db=overwrite --benchmarks=readrandom,readmissing,readseq,seekrandom --num=1000000 --repeat=3 --db=$DB --json=docs/benchmarks/2026-12-linux-c4-reads/final-first-2.json
+  standard output kept in: $WORK/logs/B_first_r2_final.stdout
+  exit status: 0
+  end: 2026-12-12 06:09:40 +0000
+  uptime at end:  06:09:40 up  1:19,  1 user,  load average: 1.01, 1.04, 1.08
+  cpu at end: cpu  592908 299 46582 1240965 23844 0 318 46 0 0
+
+B first r2 v011
+  quiet: load average (1 min) 1.01, no process named ninja, clang, cmake, ctest, ld, ld.*, gcc, g++, cc1, cc1plus, collect2, apt, apt-get, dpkg, unattended-upgr*, quarry, uv, shale_* or fuzz_*, waited 0 s
+  start: 2026-12-12 06:09:40 +0000
+  uptime at start:  06:09:40 up  1:19,  1 user,  load average: 1.01, 1.04, 1.08
+  cpu at start: cpu  592910 299 46602 1241027 23844 0 318 46 0 0
+  database: $DB is $WORK/db, a copy of $WORK/master-shale (cp -R), every file read once before the quiet check
+  command: $WORK/v011/build/tools/shale_bench --engine=shale --existing_db=overwrite --benchmarks=readrandom,readmissing,readseq,seekrandom --num=1000000 --repeat=3 --db=$DB --json=docs/benchmarks/2026-12-linux-c4-reads/v011-first-2.json
+  standard output kept in: $WORK/logs/B_first_r2_v011.stdout
+  exit status: 0
+  end: 2026-12-12 06:11:01 +0000
+  uptime at end:  06:11:01 up  1:20,  1 user,  load average: 1.00, 1.03, 1.08
+  cpu at end: cpu  599133 299 48483 1265293 23854 0 318 46 0 0
+
+B compacted r2 leveldb
+  quiet: load average (1 min) 1.00, no process named ninja, clang, cmake, ctest, ld, ld.*, gcc, g++, cc1, cc1plus, collect2, apt, apt-get, dpkg, unattended-upgr*, quarry, uv, shale_* or fuzz_*, waited 0 s
+  start: 2026-12-12 06:11:01 +0000
+  uptime at start:  06:11:01 up  1:20,  1 user,  load average: 1.00, 1.03, 1.08
+  cpu at start: cpu  599135 299 48506 1265371 23854 0 318 46 0 0
+  database: $DB is $WORK/db, a copy of $WORK/master-leveldb (cp -R), every file read once before the quiet check
+  command: $WORK/final/build/tools/shale_bench --engine=leveldb --existing_db=overwrite --benchmarks=readrandom,readmissing,readseq,seekrandom --num=1000000 --repeat=3 --db=$DB --json=docs/benchmarks/2026-12-linux-c4-reads/leveldb-compacted-2.json --compact_before_reads
+  standard output kept in: $WORK/logs/B_compacted_r2_leveldb.stdout
+  exit status: 0
+  end: 2026-12-12 06:11:28 +0000
+  uptime at end:  06:11:28 up  1:21,  1 user,  load average: 1.00, 1.03, 1.07
+  cpu at end: cpu  601723 299 48565 1273474 23912 0 321 46 0 0
+
+B compacted r2 final
+  quiet: load average (1 min) 1.00, no process named ninja, clang, cmake, ctest, ld, ld.*, gcc, g++, cc1, cc1plus, collect2, apt, apt-get, dpkg, unattended-upgr*, quarry, uv, shale_* or fuzz_*, waited 0 s
+  start: 2026-12-12 06:11:28 +0000
+  uptime at start:  06:11:28 up  1:21,  1 user,  load average: 1.00, 1.03, 1.07
+  cpu at start: cpu  601725 299 48584 1273533 23912 0 321 46 0 0
+  database: $DB is $WORK/db, a copy of $WORK/master-shale (cp -R), every file read once before the quiet check
+  command: $WORK/final/build/tools/shale_bench --engine=shale --existing_db=overwrite --benchmarks=readrandom,readmissing,readseq,seekrandom --num=1000000 --repeat=3 --db=$DB --json=docs/benchmarks/2026-12-linux-c4-reads/final-compacted-2.json --compact_before_reads
+  standard output kept in: $WORK/logs/B_compacted_r2_final.stdout
+  exit status: 0
+  end: 2026-12-12 06:12:20 +0000
+  uptime at end:  06:12:20 up  1:22,  1 user,  load average: 1.00, 1.02, 1.07
+  cpu at end: cpu  605475 299 49905 1288918 23975 0 321 46 0 0
+
+B compacted r2 v011
+  quiet: load average (1 min) 1.00, no process named ninja, clang, cmake, ctest, ld, ld.*, gcc, g++, cc1, cc1plus, collect2, apt, apt-get, dpkg, unattended-upgr*, quarry, uv, shale_* or fuzz_*, waited 0 s
+  start: 2026-12-12 06:12:20 +0000
+  uptime at start:  06:12:20 up  1:22,  1 user,  load average: 1.00, 1.02, 1.07
+  cpu at start: cpu  605477 299 49924 1288979 23975 0 321 46 0 0
+  database: $DB is $WORK/db, a copy of $WORK/master-shale (cp -R), every file read once before the quiet check
+  command: $WORK/v011/build/tools/shale_bench --engine=shale --existing_db=overwrite --benchmarks=readrandom,readmissing,readseq,seekrandom --num=1000000 --repeat=3 --db=$DB --json=docs/benchmarks/2026-12-linux-c4-reads/v011-compacted-2.json --compact_before_reads
+  standard output kept in: $WORK/logs/B_compacted_r2_v011.stdout
+  exit status: 0
+  end: 2026-12-12 06:13:19 +0000
+  uptime at end:  06:13:19 up  1:23,  1 user,  load average: 1.00, 1.01, 1.06
+  cpu at end: cpu  609970 299 51267 1306660 24037 0 322 46 0 0
+
+B first r3 v011
+  quiet: load average (1 min) 1.00, no process named ninja, clang, cmake, ctest, ld, ld.*, gcc, g++, cc1, cc1plus, collect2, apt, apt-get, dpkg, unattended-upgr*, quarry, uv, shale_* or fuzz_*, waited 0 s
+  start: 2026-12-12 06:13:19 +0000
+  uptime at start:  06:13:19 up  1:23,  1 user,  load average: 1.00, 1.01, 1.06
+  cpu at start: cpu  609971 299 51286 1306721 24037 0 322 46 0 0
+  database: $DB is $WORK/db, a copy of $WORK/master-shale (cp -R), every file read once before the quiet check
+  command: $WORK/v011/build/tools/shale_bench --engine=shale --existing_db=overwrite --benchmarks=readrandom,readmissing,readseq,seekrandom --num=1000000 --repeat=3 --db=$DB --json=docs/benchmarks/2026-12-linux-c4-reads/v011-first-3.json
+  standard output kept in: $WORK/logs/B_first_r3_v011.stdout
+  exit status: 0
+  end: 2026-12-12 06:14:40 +0000
+  uptime at end:  06:14:40 up  1:24,  1 user,  load average: 1.00, 1.01, 1.05
+  cpu at end: cpu  616205 299 53175 1331045 24046 0 323 46 0 0
+
+B first r3 leveldb
+  quiet: load average (1 min) 1.00, no process named ninja, clang, cmake, ctest, ld, ld.*, gcc, g++, cc1, cc1plus, collect2, apt, apt-get, dpkg, unattended-upgr*, quarry, uv, shale_* or fuzz_*, waited 0 s
+  start: 2026-12-12 06:14:40 +0000
+  uptime at start:  06:14:40 up  1:24,  1 user,  load average: 1.00, 1.01, 1.05
+  cpu at start: cpu  616207 299 53199 1331122 24046 0 323 46 0 0
+  database: $DB is $WORK/db, a copy of $WORK/master-leveldb (cp -R), every file read once before the quiet check
+  command: $WORK/final/build/tools/shale_bench --engine=leveldb --existing_db=overwrite --benchmarks=readrandom,readmissing,readseq,seekrandom --num=1000000 --repeat=3 --db=$DB --json=docs/benchmarks/2026-12-linux-c4-reads/leveldb-first-3.json
+  standard output kept in: $WORK/logs/B_first_r3_leveldb.stdout
+  exit status: 0
+  end: 2026-12-12 06:15:06 +0000
+  uptime at end:  06:15:06 up  1:24,  1 user,  load average: 1.00, 1.00, 1.05
+  cpu at end: cpu  618886 299 53262 1338705 24105 0 326 46 0 0
+
+B first r3 final
+  quiet: load average (1 min) 1.00, no process named ninja, clang, cmake, ctest, ld, ld.*, gcc, g++, cc1, cc1plus, collect2, apt, apt-get, dpkg, unattended-upgr*, quarry, uv, shale_* or fuzz_*, waited 0 s
+  start: 2026-12-12 06:15:07 +0000
+  uptime at start:  06:15:07 up  1:24,  1 user,  load average: 1.00, 1.00, 1.05
+  cpu at start: cpu  618888 299 53281 1338766 24105 0 326 46 0 0
+  database: $DB is $WORK/db, a copy of $WORK/master-shale (cp -R), every file read once before the quiet check
+  command: $WORK/final/build/tools/shale_bench --engine=shale --existing_db=overwrite --benchmarks=readrandom,readmissing,readseq,seekrandom --num=1000000 --repeat=3 --db=$DB --json=docs/benchmarks/2026-12-linux-c4-reads/final-first-3.json
+  standard output kept in: $WORK/logs/B_first_r3_final.stdout
+  exit status: 0
+  end: 2026-12-12 06:16:20 +0000
+  uptime at end:  06:16:20 up  1:26,  1 user,  load average: 1.00, 1.00, 1.04
+  cpu at end: cpu  624324 299 55159 1360674 24116 0 326 46 0 0
+
+B compacted r3 v011
+  quiet: load average (1 min) 1.00, no process named ninja, clang, cmake, ctest, ld, ld.*, gcc, g++, cc1, cc1plus, collect2, apt, apt-get, dpkg, unattended-upgr*, quarry, uv, shale_* or fuzz_*, waited 0 s
+  start: 2026-12-12 06:16:20 +0000
+  uptime at start:  06:16:20 up  1:26,  1 user,  load average: 1.00, 1.00, 1.04
+  cpu at start: cpu  624326 299 55178 1360736 24116 0 326 46 0 0
+  database: $DB is $WORK/db, a copy of $WORK/master-shale (cp -R), every file read once before the quiet check
+  command: $WORK/v011/build/tools/shale_bench --engine=shale --existing_db=overwrite --benchmarks=readrandom,readmissing,readseq,seekrandom --num=1000000 --repeat=3 --db=$DB --json=docs/benchmarks/2026-12-linux-c4-reads/v011-compacted-3.json --compact_before_reads
+  standard output kept in: $WORK/logs/B_compacted_r3_v011.stdout
+  exit status: 0
+  end: 2026-12-12 06:17:18 +0000
+  uptime at end:  06:17:18 up  1:27,  1 user,  load average: 1.00, 1.00, 1.04
+  cpu at end: cpu  628763 299 56508 1378204 24180 0 326 47 0 0
+
+B compacted r3 leveldb
+  quiet: load average (1 min) 1.00, no process named ninja, clang, cmake, ctest, ld, ld.*, gcc, g++, cc1, cc1plus, collect2, apt, apt-get, dpkg, unattended-upgr*, quarry, uv, shale_* or fuzz_*, waited 0 s
+  start: 2026-12-12 06:17:18 +0000
+  uptime at start:  06:17:18 up  1:27,  1 user,  load average: 1.00, 1.00, 1.04
+  cpu at start: cpu  628765 299 56531 1378280 24180 0 326 47 0 0
+  database: $DB is $WORK/db, a copy of $WORK/master-leveldb (cp -R), every file read once before the quiet check
+  command: $WORK/final/build/tools/shale_bench --engine=leveldb --existing_db=overwrite --benchmarks=readrandom,readmissing,readseq,seekrandom --num=1000000 --repeat=3 --db=$DB --json=docs/benchmarks/2026-12-linux-c4-reads/leveldb-compacted-3.json --compact_before_reads
+  standard output kept in: $WORK/logs/B_compacted_r3_leveldb.stdout
+  exit status: 0
+  end: 2026-12-12 06:17:45 +0000
+  uptime at end:  06:17:45 up  1:27,  1 user,  load average: 1.00, 1.00, 1.04
+  cpu at end: cpu  631329 299 56591 1386305 24238 0 328 47 0 0
+
+B compacted r3 final
+  quiet: load average (1 min) 1.00, no process named ninja, clang, cmake, ctest, ld, ld.*, gcc, g++, cc1, cc1plus, collect2, apt, apt-get, dpkg, unattended-upgr*, quarry, uv, shale_* or fuzz_*, waited 0 s
+  start: 2026-12-12 06:17:45 +0000
+  uptime at start:  06:17:45 up  1:27,  1 user,  load average: 1.00, 1.00, 1.04
+  cpu at start: cpu  631331 299 56610 1386365 24238 0 328 47 0 0
+  database: $DB is $WORK/db, a copy of $WORK/master-shale (cp -R), every file read once before the quiet check
+  command: $WORK/final/build/tools/shale_bench --engine=shale --existing_db=overwrite --benchmarks=readrandom,readmissing,readseq,seekrandom --num=1000000 --repeat=3 --db=$DB --json=docs/benchmarks/2026-12-linux-c4-reads/final-compacted-3.json --compact_before_reads
+  standard output kept in: $WORK/logs/B_compacted_r3_final.stdout
+  exit status: 0
+  end: 2026-12-12 06:18:35 +0000
+  uptime at end:  06:18:35 up  1:28,  1 user,  load average: 1.00, 1.00, 1.03
+  cpu at end: cpu  634965 299 57924 1401382 24302 0 328 47 0 0
+
+W r1 v011
+  quiet: load average (1 min) 1.00, no process named ninja, clang, cmake, ctest, ld, ld.*, gcc, g++, cc1, cc1plus, collect2, apt, apt-get, dpkg, unattended-upgr*, quarry, uv, shale_* or fuzz_*, waited 0 s
+  start: 2026-12-12 06:18:36 +0000
+  uptime at start:  06:18:36 up  1:28,  1 user,  load average: 1.00, 1.00, 1.03
+  cpu at start: cpu  634967 299 57930 1401401 24302 0 328 47 0 0
+  database: $DB is $WORK/db, empty
+  command: $WORK/v011/build/tools/shale_bench --engine=shale --benchmarks=fillseq,fillrandom,overwrite --num=1000000 --repeat=3 --db=$DB --json=docs/benchmarks/2026-12-linux-c4-writes/v011-1.json
+  standard output kept in: $WORK/logs/W_r1_v011.stdout
+  exit status: 0
+  end: 2026-12-12 06:19:38 +0000
+  uptime at end:  06:19:38 up  1:29,  1 user,  load average: 1.25, 1.06, 1.05
+  cpu at end: cpu  640591 299 59876 1417869 25234 0 363 48 0 0
+
+W r1 final
+  quiet: load average (1 min) 1.25, no process named ninja, clang, cmake, ctest, ld, ld.*, gcc, g++, cc1, cc1plus, collect2, apt, apt-get, dpkg, unattended-upgr*, quarry, uv, shale_* or fuzz_*, waited 0 s
+  start: 2026-12-12 06:19:38 +0000
+  uptime at start:  06:19:38 up  1:29,  1 user,  load average: 1.25, 1.06, 1.05
+  cpu at start: cpu  640592 299 59882 1417890 25234 0 363 48 0 0
+  database: $DB is $WORK/db, empty
+  command: $WORK/final/build/tools/shale_bench --engine=shale --benchmarks=fillseq,fillrandom,overwrite --num=1000000 --repeat=3 --db=$DB --json=docs/benchmarks/2026-12-linux-c4-writes/final-1.json
+  standard output kept in: $WORK/logs/W_r1_final.stdout
+  exit status: 0
+  end: 2026-12-12 06:20:32 +0000
+  uptime at end:  06:20:32 up  1:30,  1 user,  load average: 1.49, 1.16, 1.08
+  cpu at end: cpu  645394 299 61847 1431658 26223 0 393 49 0 0
+
+W r1 leveldb
+  quiet: load average (1 min) 1.49, no process named ninja, clang, cmake, ctest, ld, ld.*, gcc, g++, cc1, cc1plus, collect2, apt, apt-get, dpkg, unattended-upgr*, quarry, uv, shale_* or fuzz_*, waited 0 s
+  start: 2026-12-12 06:20:32 +0000
+  uptime at start:  06:20:32 up  1:30,  1 user,  load average: 1.49, 1.16, 1.08
+  cpu at start: cpu  645396 299 61853 1431678 26223 0 393 49 0 0
+  database: $DB is $WORK/db, empty
+  command: $WORK/final/build/tools/shale_bench --engine=leveldb --benchmarks=fillseq,fillrandom,overwrite --num=1000000 --repeat=3 --db=$DB --json=docs/benchmarks/2026-12-linux-c4-writes/leveldb-1.json
+  standard output kept in: $WORK/logs/W_r1_leveldb.stdout
+  exit status: 0
+  end: 2026-12-12 06:21:15 +0000
+  uptime at end:  06:21:15 up  1:31,  1 user,  load average: 1.68, 1.26, 1.12
+  cpu at end: cpu  649088 299 63833 1442344 27005 0 437 49 0 0
+
+W r2 leveldb
+  quiet: load average (1 min) 1.68, no process named ninja, clang, cmake, ctest, ld, ld.*, gcc, g++, cc1, cc1plus, collect2, apt, apt-get, dpkg, unattended-upgr*, quarry, uv, shale_* or fuzz_*, waited 0 s
+  start: 2026-12-12 06:21:15 +0000
+  uptime at start:  06:21:15 up  1:31,  1 user,  load average: 1.68, 1.26, 1.12
+  cpu at start: cpu  649090 299 63840 1442368 27005 0 437 49 0 0
+  database: $DB is $WORK/db, empty
+  command: $WORK/final/build/tools/shale_bench --engine=leveldb --benchmarks=fillseq,fillrandom,overwrite --num=1000000 --repeat=3 --db=$DB --json=docs/benchmarks/2026-12-linux-c4-writes/leveldb-2.json
+  standard output kept in: $WORK/logs/W_r2_leveldb.stdout
+  exit status: 0
+  end: 2026-12-12 06:22:00 +0000
+  uptime at end:  06:22:00 up  1:31,  1 user,  load average: 1.73, 1.33, 1.15
+  cpu at end: cpu  652914 299 65959 1453224 27785 0 466 50 0 0
+
+W r2 final
+  quiet: load average (1 min) 1.73, no process named ninja, clang, cmake, ctest, ld, ld.*, gcc, g++, cc1, cc1plus, collect2, apt, apt-get, dpkg, unattended-upgr*, quarry, uv, shale_* or fuzz_*, waited 0 s
+  start: 2026-12-12 06:22:00 +0000
+  uptime at start:  06:22:00 up  1:31,  1 user,  load average: 1.73, 1.33, 1.15
+  cpu at start: cpu  652916 299 65966 1453247 27785 0 466 50 0 0
+  database: $DB is $WORK/db, empty
+  command: $WORK/final/build/tools/shale_bench --engine=shale --benchmarks=fillseq,fillrandom,overwrite --num=1000000 --repeat=3 --db=$DB --json=docs/benchmarks/2026-12-linux-c4-writes/final-2.json
+  standard output kept in: $WORK/logs/W_r2_final.stdout
+  exit status: 0
+  end: 2026-12-12 06:22:53 +0000
+  uptime at end:  06:22:53 up  1:32,  1 user,  load average: 1.55, 1.34, 1.17
+  cpu at end: cpu  657668 299 67970 1466646 28743 0 490 50 0 0
+
+W r2 v011
+  quiet: load average (1 min) 1.55, no process named ninja, clang, cmake, ctest, ld, ld.*, gcc, g++, cc1, cc1plus, collect2, apt, apt-get, dpkg, unattended-upgr*, quarry, uv, shale_* or fuzz_*, waited 0 s
+  start: 2026-12-12 06:22:53 +0000
+  uptime at start:  06:22:53 up  1:32,  1 user,  load average: 1.55, 1.34, 1.17
+  cpu at start: cpu  657669 299 67975 1466667 28743 0 490 50 0 0
+  database: $DB is $WORK/db, empty
+  command: $WORK/v011/build/tools/shale_bench --engine=shale --benchmarks=fillseq,fillrandom,overwrite --num=1000000 --repeat=3 --db=$DB --json=docs/benchmarks/2026-12-linux-c4-writes/v011-2.json
+  standard output kept in: $WORK/logs/W_r2_v011.stdout
+  exit status: 0
+  end: 2026-12-12 06:23:56 +0000
+  uptime at end:  06:23:56 up  1:33,  1 user,  load average: 1.43, 1.35, 1.18
+  cpu at end: cpu  663435 299 69961 1483244 29776 0 518 53 0 0
+
+W r3 v011
+  quiet: load average (1 min) 1.43, no process named ninja, clang, cmake, ctest, ld, ld.*, gcc, g++, cc1, cc1plus, collect2, apt, apt-get, dpkg, unattended-upgr*, quarry, uv, shale_* or fuzz_*, waited 0 s
+  start: 2026-12-12 06:23:56 +0000
+  uptime at start:  06:23:56 up  1:33,  1 user,  load average: 1.43, 1.35, 1.18
+  cpu at start: cpu  663437 299 69967 1483265 29776 0 518 53 0 0
+  database: $DB is $WORK/db, empty
+  command: $WORK/v011/build/tools/shale_bench --engine=shale --benchmarks=fillseq,fillrandom,overwrite --num=1000000 --repeat=3 --db=$DB --json=docs/benchmarks/2026-12-linux-c4-writes/v011-3.json
+  standard output kept in: $WORK/logs/W_r3_v011.stdout
+  exit status: 0
+  end: 2026-12-12 06:24:59 +0000
+  uptime at end:  06:24:59 up  1:34,  1 user,  load average: 1.63, 1.42, 1.22
+  cpu at end: cpu  669181 299 71985 1499643 30717 0 535 55 0 0
+
+W r3 leveldb
+  quiet: load average (1 min) 1.63, no process named ninja, clang, cmake, ctest, ld, ld.*, gcc, g++, cc1, cc1plus, collect2, apt, apt-get, dpkg, unattended-upgr*, quarry, uv, shale_* or fuzz_*, waited 0 s
+  start: 2026-12-12 06:24:59 +0000
+  uptime at start:  06:24:59 up  1:34,  1 user,  load average: 1.63, 1.42, 1.22
+  cpu at start: cpu  669182 299 71990 1499663 30717 0 535 55 0 0
+  database: $DB is $WORK/db, empty
+  command: $WORK/final/build/tools/shale_bench --engine=leveldb --benchmarks=fillseq,fillrandom,overwrite --num=1000000 --repeat=3 --db=$DB --json=docs/benchmarks/2026-12-linux-c4-writes/leveldb-3.json
+  standard output kept in: $WORK/logs/W_r3_leveldb.stdout
+  exit status: 0
+  end: 2026-12-12 06:25:43 +0000
+  uptime at end:  06:25:43 up  1:35,  1 user,  load average: 1.46, 1.41, 1.22
+  cpu at end: cpu  673050 299 74021 1510515 31517 0 578 57 0 0
+
+W r3 final
+  quiet: load average (1 min) 1.46, no process named ninja, clang, cmake, ctest, ld, ld.*, gcc, g++, cc1, cc1plus, collect2, apt, apt-get, dpkg, unattended-upgr*, quarry, uv, shale_* or fuzz_*, waited 0 s
+  start: 2026-12-12 06:25:44 +0000
+  uptime at start:  06:25:44 up  1:35,  1 user,  load average: 1.46, 1.41, 1.22
+  cpu at start: cpu  673051 299 74029 1510540 31517 0 578 57 0 0
+  database: $DB is $WORK/db, empty
+  command: $WORK/final/build/tools/shale_bench --engine=shale --benchmarks=fillseq,fillrandom,overwrite --num=1000000 --repeat=3 --db=$DB --json=docs/benchmarks/2026-12-linux-c4-writes/final-3.json
+  standard output kept in: $WORK/logs/W_r3_final.stdout
+  exit status: 0
+  end: 2026-12-12 06:26:40 +0000
+  uptime at end:  06:26:40 up  1:36,  1 user,  load average: 1.85, 1.52, 1.27
+  cpu at end: cpu  678044 299 76015 1524916 32626 0 593 58 0 0
+
+M check shale: every file as recorded
+M check leveldb: every file as recorded
+
+5. The driver's log
+-------------------
+05:52:35 checks
+05:52:35 checks passed
+05:52:35 M: the first-pass databases
+05:52:35 start M write shale (attempt 1)
+05:52:50 end M write shale rc=0
+05:52:50 start M open shale (attempt 1)
+05:52:51 end M open shale rc=0
+05:52:51 master shale recorded
+05:52:51 start M write leveldb (attempt 1)
+05:53:03 end M write leveldb rc=0
+05:53:03 start M open leveldb (attempt 1)
+05:53:03 end M open leveldb rc=0
+05:53:04 master leveldb recorded
+05:53:04 A writes
+05:53:04 start A writes v011 (attempt 1)
+05:54:41 end A writes v011 rc=0
+05:54:41 start A writes final (attempt 1)
+05:56:08 end A writes final rc=0
+05:56:08 start A writes leveldb (attempt 1)
+05:57:24 end A writes leveldb rc=0
+05:57:24 A first pass
+05:57:24 start A first v011 (attempt 1)
+05:58:46 end A first v011 rc=0
+05:58:46 start A first final (attempt 1)
+05:59:59 end A first final rc=0
+05:59:59 start A first leveldb (attempt 1)
+06:00:25 end A first leveldb rc=0
+06:00:25 A compacted pass
+06:00:25 start A compacted v011 (attempt 1)
+06:01:24 end A compacted v011 rc=0
+06:01:24 start A compacted final (attempt 1)
+06:02:16 end A compacted final rc=0
+06:02:16 start A compacted leveldb (attempt 1)
+06:02:43 end A compacted leveldb rc=0
+06:02:43 B
+06:02:43 start B first r1 v011 (attempt 1)
+06:04:05 end B first r1 v011 rc=0
+06:04:05 start B first r1 final (attempt 1)
+06:05:18 end B first r1 final rc=0
+06:05:18 start B first r1 leveldb (attempt 1)
+06:05:44 end B first r1 leveldb rc=0
+06:05:44 start B compacted r1 v011 (attempt 1)
+06:06:43 end B compacted r1 v011 rc=0
+06:06:43 start B compacted r1 final (attempt 1)
+06:07:34 end B compacted r1 final rc=0
+06:07:34 start B compacted r1 leveldb (attempt 1)
+06:08:01 end B compacted r1 leveldb rc=0
+06:08:01 start B first r2 leveldb (attempt 1)
+06:08:27 end B first r2 leveldb rc=0
+06:08:27 start B first r2 final (attempt 1)
+06:09:40 end B first r2 final rc=0
+06:09:40 start B first r2 v011 (attempt 1)
+06:11:01 end B first r2 v011 rc=0
+06:11:01 start B compacted r2 leveldb (attempt 1)
+06:11:28 end B compacted r2 leveldb rc=0
+06:11:28 start B compacted r2 final (attempt 1)
+06:12:20 end B compacted r2 final rc=0
+06:12:20 start B compacted r2 v011 (attempt 1)
+06:13:19 end B compacted r2 v011 rc=0
+06:13:19 start B first r3 v011 (attempt 1)
+06:14:40 end B first r3 v011 rc=0
+06:14:40 start B first r3 leveldb (attempt 1)
+06:15:06 end B first r3 leveldb rc=0
+06:15:06 start B first r3 final (attempt 1)
+06:16:20 end B first r3 final rc=0
+06:16:20 start B compacted r3 v011 (attempt 1)
+06:17:18 end B compacted r3 v011 rc=0
+06:17:18 start B compacted r3 leveldb (attempt 1)
+06:17:45 end B compacted r3 leveldb rc=0
+06:17:45 start B compacted r3 final (attempt 1)
+06:18:36 end B compacted r3 final rc=0
+06:18:36 W
+06:18:36 start W r1 v011 (attempt 1)
+06:19:38 end W r1 v011 rc=0
+06:19:38 start W r1 final (attempt 1)
+06:20:32 end W r1 final rc=0
+06:20:32 start W r1 leveldb (attempt 1)
+06:21:15 end W r1 leveldb rc=0
+06:21:15 start W r2 leveldb (attempt 1)
+06:22:00 end W r2 leveldb rc=0
+06:22:00 start W r2 final (attempt 1)
+06:22:53 end W r2 final rc=0
+06:22:53 start W r2 v011 (attempt 1)
+06:23:56 end W r2 v011 rc=0
+06:23:56 start W r3 v011 (attempt 1)
+06:24:59 end W r3 v011 rc=0
+06:24:59 start W r3 leveldb (attempt 1)
+06:25:43 end W r3 leveldb rc=0
+06:25:43 start W r3 final (attempt 1)
+06:26:40 end W r3 final rc=0
+06:26:40 check of the first-pass databases
+06:26:40 master shale unchanged
+06:26:41 master leveldb unchanged
+06:26:41 ALL DONE
+06:26:41 driver exit
