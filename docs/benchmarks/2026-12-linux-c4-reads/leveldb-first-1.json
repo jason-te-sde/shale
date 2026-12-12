@@ -1,0 +1,621 @@
+{
+  "tool": "shale_bench",
+  "engine": "leveldb",
+  "config": {
+    "benchmarks": [
+      "readrandom",
+      "readmissing",
+      "readseq",
+      "seekrandom"
+    ],
+    "num": 1000000,
+    "sync_num": 10000,
+    "value_size": 100,
+    "repeat": 3,
+    "seed": 301,
+    "db": "db",
+    "compact_before_reads": false,
+    "cache_size": 8388608,
+    "diagnostic": false,
+    "settle_poll_ms": 10,
+    "settle_cap_ms": 300000,
+    "existing_db": "overwrite"
+  },
+  "machine": {
+    "uname": "Linux 6.8.0-149-generic x86_64",
+    "cpu": "Intel(R) Xeon(R) Platinum 8168 CPU @ 2.70GHz",
+    "logical_cores": 4,
+    "clock_nominal_period_ns": 1,
+    "clock_smallest_step_ns": 25
+  },
+  "build": {
+    "compiler_id": "Clang",
+    "compiler_version": "18.1.3",
+    "build_type": "Release",
+    "sanitizer": "",
+    "coverage": false,
+    "flaw": ""
+  },
+  "megabyte_bytes": 1048576,
+  "existing_db_open": {
+    "opened": {
+      "background_busy": false,
+      "highest_score": 0.821571445,
+      "files_per_level": [
+        0,
+        6,
+        35,
+        67,
+        0,
+        0,
+        0
+      ],
+      "bytes_per_level": [
+        0,
+        8614801,
+        69923653,
+        116452565,
+        0,
+        0,
+        0
+      ],
+      "counters": {
+        "time_sec": 0,
+        "read_mb": 0,
+        "write_mb": 0
+      },
+      "write_amplification": "n/a"
+    },
+    "settle_seconds": 0.000118141,
+    "settled": {
+      "background_busy": false,
+      "highest_score": 0.821571445,
+      "files_per_level": [
+        0,
+        6,
+        35,
+        67,
+        0,
+        0,
+        0
+      ],
+      "bytes_per_level": [
+        0,
+        8614801,
+        69923653,
+        116452565,
+        0,
+        0,
+        0
+      ],
+      "counters": {
+        "time_sec": 0,
+        "read_mb": 0,
+        "write_mb": 0
+      },
+      "write_amplification": "n/a"
+    }
+  },
+  "results": [
+    {
+      "name": "readrandom",
+      "kind": "read",
+      "source": "overwrite",
+      "entries": 1000000,
+      "compact_seconds": null,
+      "ops_per_sec": 282855.772512247,
+      "mb_per_sec": 31.291265117,
+      "p50_us": 3.253000000,
+      "p99_us": 5.471000000,
+      "p999_us": 13.944000000,
+      "write_amplification": null,
+      "spread_percent": 15.266013038,
+      "settle_seconds": 0.000126700,
+      "settled_ops_per_sec": null,
+      "settled_write_amplification": null,
+      "compact_settle_seconds": null,
+      "tree": {
+        "background_busy": false,
+        "highest_score": 0.821571445,
+        "files_per_level": [
+          0,
+          6,
+          35,
+          67,
+          0,
+          0,
+          0
+        ],
+        "bytes_per_level": [
+          0,
+          8614801,
+          69923653,
+          116452565,
+          0,
+          0,
+          0
+        ],
+        "counters": {
+          "time_sec": 0,
+          "read_mb": 0,
+          "write_mb": 0
+        },
+        "write_amplification": "n/a"
+      },
+      "after": {
+        "background_busy": false,
+        "highest_score": 0.111056753,
+        "files_per_level": [
+          0,
+          0,
+          0,
+          65,
+          0,
+          0,
+          0
+        ],
+        "bytes_per_level": [
+          0,
+          0,
+          0,
+          116451446,
+          0,
+          0,
+          0
+        ],
+        "counters": {
+          "time_sec": 1,
+          "read_mb": 307,
+          "write_mb": 232
+        },
+        "write_amplification": "n/a"
+      },
+      "runs": [
+        {
+          "operations": 1000000,
+          "bytes": 116000000,
+          "seconds": 4.135327978,
+          "engine_seconds": 3.936252608,
+          "ops_per_sec": 241818.788091299,
+          "mb_per_sec": 26.751498622,
+          "p50_us": 3.425000000,
+          "p99_us": 10.384000000,
+          "p999_us": 20.323000000,
+          "average_us": 3.936252608,
+          "write_amplification": null,
+          "found": 1000000,
+          "settle_seconds": null,
+          "settled_ops_per_sec": null,
+          "returned": null,
+          "settled": null
+        },
+        {
+          "operations": 1000000,
+          "bytes": 116000000,
+          "seconds": 3.508777012,
+          "engine_seconds": 3.316802083,
+          "ops_per_sec": 284999.587200898,
+          "mb_per_sec": 31.528427234,
+          "p50_us": 3.249000000,
+          "p99_us": 4.338000000,
+          "p999_us": 13.944000000,
+          "average_us": 3.316802083,
+          "write_amplification": null,
+          "found": 1000000,
+          "settle_seconds": null,
+          "settled_ops_per_sec": null,
+          "returned": null,
+          "settled": null
+        },
+        {
+          "operations": 1000000,
+          "bytes": 116000000,
+          "seconds": 3.535370663,
+          "engine_seconds": 3.343051700,
+          "ops_per_sec": 282855.772512247,
+          "mb_per_sec": 31.291265117,
+          "p50_us": 3.253000000,
+          "p99_us": 5.471000000,
+          "p999_us": 13.877000000,
+          "average_us": 3.343051700,
+          "write_amplification": null,
+          "found": 1000000,
+          "settle_seconds": null,
+          "settled_ops_per_sec": null,
+          "returned": null,
+          "settled": null
+        }
+      ]
+    },
+    {
+      "name": "readmissing",
+      "kind": "read",
+      "source": "overwrite",
+      "entries": 1000000,
+      "compact_seconds": null,
+      "ops_per_sec": 1157843.096796232,
+      "mb_per_sec": 0.000000000,
+      "p50_us": 0.746000000,
+      "p99_us": 2.549000000,
+      "p999_us": 6.822000000,
+      "write_amplification": null,
+      "spread_percent": 3.972471937,
+      "settle_seconds": 0.000129558,
+      "settled_ops_per_sec": null,
+      "settled_write_amplification": null,
+      "compact_settle_seconds": null,
+      "tree": {
+        "background_busy": false,
+        "highest_score": 0.111056753,
+        "files_per_level": [
+          0,
+          0,
+          0,
+          65,
+          0,
+          0,
+          0
+        ],
+        "bytes_per_level": [
+          0,
+          0,
+          0,
+          116451446,
+          0,
+          0,
+          0
+        ],
+        "counters": {
+          "time_sec": 1,
+          "read_mb": 307,
+          "write_mb": 232
+        },
+        "write_amplification": "n/a"
+      },
+      "after": {
+        "background_busy": false,
+        "highest_score": 0.111056753,
+        "files_per_level": [
+          0,
+          0,
+          0,
+          65,
+          0,
+          0,
+          0
+        ],
+        "bytes_per_level": [
+          0,
+          0,
+          0,
+          116451446,
+          0,
+          0,
+          0
+        ],
+        "counters": {
+          "time_sec": 1,
+          "read_mb": 307,
+          "write_mb": 232
+        },
+        "write_amplification": "n/a"
+      },
+      "runs": [
+        {
+          "operations": 1000000,
+          "bytes": 0,
+          "seconds": 0.861922153,
+          "engine_seconds": 0.786961471,
+          "ops_per_sec": 1160197.584572351,
+          "mb_per_sec": 0.000000000,
+          "p50_us": 0.746000000,
+          "p99_us": 2.549000000,
+          "p999_us": 6.296000000,
+          "average_us": 0.786961471,
+          "write_amplification": null,
+          "found": 0,
+          "settle_seconds": null,
+          "settled_ops_per_sec": null,
+          "returned": null,
+          "settled": null
+        },
+        {
+          "operations": 1000000,
+          "bytes": 0,
+          "seconds": 0.863674882,
+          "engine_seconds": 0.785073463,
+          "ops_per_sec": 1157843.096796232,
+          "mb_per_sec": 0.000000000,
+          "p50_us": 0.743000000,
+          "p99_us": 2.326000000,
+          "p999_us": 6.822000000,
+          "average_us": 0.785073463,
+          "write_amplification": null,
+          "found": 0,
+          "settle_seconds": null,
+          "settled_ops_per_sec": null,
+          "returned": null,
+          "settled": null
+        },
+        {
+          "operations": 1000000,
+          "bytes": 0,
+          "seconds": 0.897502848,
+          "engine_seconds": 0.816595809,
+          "ops_per_sec": 1114202.592480241,
+          "mb_per_sec": 0.000000000,
+          "p50_us": 0.755000000,
+          "p99_us": 2.907000000,
+          "p999_us": 7.410000000,
+          "average_us": 0.816595809,
+          "write_amplification": null,
+          "found": 0,
+          "settle_seconds": null,
+          "settled_ops_per_sec": null,
+          "returned": null,
+          "settled": null
+        }
+      ]
+    },
+    {
+      "name": "readseq",
+      "kind": "read",
+      "source": "overwrite",
+      "entries": 1000000,
+      "compact_seconds": null,
+      "ops_per_sec": 8061800.472534373,
+      "mb_per_sec": 891.846518339,
+      "p50_us": null,
+      "p99_us": null,
+      "p999_us": null,
+      "write_amplification": null,
+      "spread_percent": 9.105986770,
+      "settle_seconds": 0.000117830,
+      "settled_ops_per_sec": null,
+      "settled_write_amplification": null,
+      "compact_settle_seconds": null,
+      "tree": {
+        "background_busy": false,
+        "highest_score": 0.111056753,
+        "files_per_level": [
+          0,
+          0,
+          0,
+          65,
+          0,
+          0,
+          0
+        ],
+        "bytes_per_level": [
+          0,
+          0,
+          0,
+          116451446,
+          0,
+          0,
+          0
+        ],
+        "counters": {
+          "time_sec": 1,
+          "read_mb": 307,
+          "write_mb": 232
+        },
+        "write_amplification": "n/a"
+      },
+      "after": {
+        "background_busy": false,
+        "highest_score": 0.111056753,
+        "files_per_level": [
+          0,
+          0,
+          0,
+          65,
+          0,
+          0,
+          0
+        ],
+        "bytes_per_level": [
+          0,
+          0,
+          0,
+          116451446,
+          0,
+          0,
+          0
+        ],
+        "counters": {
+          "time_sec": 1,
+          "read_mb": 307,
+          "write_mb": 232
+        },
+        "write_amplification": "n/a"
+      },
+      "runs": [
+        {
+          "operations": 1000000,
+          "bytes": 116000000,
+          "seconds": 0.136425671,
+          "engine_seconds": 0.136425671,
+          "ops_per_sec": 7329998.765408308,
+          "mb_per_sec": 810.890061176,
+          "p50_us": null,
+          "p99_us": null,
+          "p999_us": null,
+          "average_us": null,
+          "write_amplification": null,
+          "found": 1000000,
+          "settle_seconds": null,
+          "settled_ops_per_sec": null,
+          "returned": null,
+          "settled": null
+        },
+        {
+          "operations": 1000000,
+          "bytes": 116000000,
+          "seconds": 0.124006318,
+          "engine_seconds": 0.124006318,
+          "ops_per_sec": 8064105.249863156,
+          "mb_per_sec": 892.101487145,
+          "p50_us": null,
+          "p99_us": null,
+          "p999_us": null,
+          "average_us": null,
+          "write_amplification": null,
+          "found": 1000000,
+          "settle_seconds": null,
+          "settled_ops_per_sec": null,
+          "returned": null,
+          "settled": null
+        },
+        {
+          "operations": 1000000,
+          "bytes": 116000000,
+          "seconds": 0.124041770,
+          "engine_seconds": 0.124041770,
+          "ops_per_sec": 8061800.472534373,
+          "mb_per_sec": 891.846518339,
+          "p50_us": null,
+          "p99_us": null,
+          "p999_us": null,
+          "average_us": null,
+          "write_amplification": null,
+          "found": 1000000,
+          "settle_seconds": null,
+          "settled_ops_per_sec": null,
+          "returned": null,
+          "settled": null
+        }
+      ]
+    },
+    {
+      "name": "seekrandom",
+      "kind": "read",
+      "source": "overwrite",
+      "entries": 1000000,
+      "compact_seconds": null,
+      "ops_per_sec": 276359.564668730,
+      "mb_per_sec": 30.572614194,
+      "p50_us": 3.430000000,
+      "p99_us": 6.227000000,
+      "p999_us": 13.542000000,
+      "write_amplification": null,
+      "spread_percent": 0.980844642,
+      "settle_seconds": 0.000125933,
+      "settled_ops_per_sec": null,
+      "settled_write_amplification": null,
+      "compact_settle_seconds": null,
+      "tree": {
+        "background_busy": false,
+        "highest_score": 0.111056753,
+        "files_per_level": [
+          0,
+          0,
+          0,
+          65,
+          0,
+          0,
+          0
+        ],
+        "bytes_per_level": [
+          0,
+          0,
+          0,
+          116451446,
+          0,
+          0,
+          0
+        ],
+        "counters": {
+          "time_sec": 1,
+          "read_mb": 307,
+          "write_mb": 232
+        },
+        "write_amplification": "n/a"
+      },
+      "after": {
+        "background_busy": false,
+        "highest_score": 0.111056753,
+        "files_per_level": [
+          0,
+          0,
+          0,
+          65,
+          0,
+          0,
+          0
+        ],
+        "bytes_per_level": [
+          0,
+          0,
+          0,
+          116451446,
+          0,
+          0,
+          0
+        ],
+        "counters": {
+          "time_sec": 1,
+          "read_mb": 307,
+          "write_mb": 232
+        },
+        "write_amplification": "n/a"
+      },
+      "runs": [
+        {
+          "operations": 1000000,
+          "bytes": 116000000,
+          "seconds": 3.618459857,
+          "engine_seconds": 3.541017686,
+          "ops_per_sec": 276360.672639625,
+          "mb_per_sec": 30.572736765,
+          "p50_us": 3.427000000,
+          "p99_us": 6.227000000,
+          "p999_us": 13.530000000,
+          "average_us": 3.541017686,
+          "write_amplification": null,
+          "found": 1000000,
+          "settle_seconds": null,
+          "settled_ops_per_sec": null,
+          "returned": null,
+          "settled": null
+        },
+        {
+          "operations": 1000000,
+          "bytes": 116000000,
+          "seconds": 3.618474364,
+          "engine_seconds": 3.540923012,
+          "ops_per_sec": 276359.564668730,
+          "mb_per_sec": 30.572614194,
+          "p50_us": 3.430000000,
+          "p99_us": 6.146000000,
+          "p999_us": 13.542000000,
+          "average_us": 3.540923012,
+          "write_amplification": null,
+          "found": 1000000,
+          "settle_seconds": null,
+          "settled_ops_per_sec": null,
+          "returned": null,
+          "settled": null
+        },
+        {
+          "operations": 1000000,
+          "bytes": 116000000,
+          "seconds": 3.654302746,
+          "engine_seconds": 3.576267013,
+          "ops_per_sec": 273650.014655901,
+          "mb_per_sec": 30.272866917,
+          "p50_us": 3.453000000,
+          "p99_us": 6.428000000,
+          "p999_us": 13.877000000,
+          "average_us": 3.576267013,
+          "write_amplification": null,
+          "found": 1000000,
+          "settle_seconds": null,
+          "settled_ops_per_sec": null,
+          "returned": null,
+          "settled": null
+        }
+      ]
+    }
+  ]
+}

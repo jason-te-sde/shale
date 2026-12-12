@@ -7,6 +7,12 @@ a minor release may change the API.
 
 ## [Unreleased]
 
+### Added
+
+- One measurement session on Linux x86 (a 4-vCPU DigitalOcean c-4, Ubuntu 24.04, clang 18): v0.1.1, 0.1.2 and LevelDB 1.23
+  under a protocol merged before the run, with every JSON file and the evidence under `docs/benchmarks/2026-12-linux-c4*`
+  and its own section in `docs/benchmarks.md`.
+
 ## [0.1.2] - 2026-11-23
 
 No file the engine writes has changed, and the table format version is the same. The figures below are from [the 2026-11 measurement](docs/benchmarks.md#2026-11-the-read-path-012),

@@ -4,6 +4,9 @@ Two measurements of shale next to LevelDB on one machine, through the same workl
 The second, of 2026-11, is of the read path of 0.1.2 against v0.1.1 and LevelDB; the first, of 2026-10, is kept below as
 it was written. The two were made on different versions of the operating system, so their figures are not comparable.
 
+A third, of 2026-12, ran the builds of 2026-11 once on a second machine, a Linux x86 server, under a protocol of its own;
+it is in [its own section](#2026-12-one-session-on-linux-x86), and its figures are not comparable with the M2's either.
+
 ## 2026-11: the read path (0.1.2)
 
 A second measurement, made after three changes to how reads work (below), with the builds before and after run in the same
@@ -556,6 +559,210 @@ the order of the runs, the commands and, in section 9.9, every script that the s
 read the samples and apply the reporting rules, and what the first session and the investigation found. The JSON files
 are in `benchmarks/2026-11-m2-*.json`, `benchmarks/2026-11-m2-masters/`, `benchmarks/2026-11-m2-reads/`,
 `benchmarks/2026-11-m2-writes/` and `benchmarks/2026-11-m2-diagnostic/`.
+
+## 2026-12: one session on Linux x86
+
+A third measurement, on a second machine: the builds v0.1.1, 0.1.2 and LevelDB of the 2026-11 session, run once on a
+Linux x86 machine under [their own protocol](benchmarks/2026-12-linux-c4-protocol.md), which was merged before the run.
+Every figure in this section is in a JSON file whose name begins `2026-12-linux-c4` in [`benchmarks/`](benchmarks/), and
+the record of every run is in [`benchmarks/2026-12-linux-c4-evidence.txt`](benchmarks/2026-12-linux-c4-evidence.txt). The
+figures are a different machine's and are not set beside the M2's as one result: each machine's ratios compare builds run
+on that machine on one day, and the two machines' ratios are listed side by side only in the table that says so, each
+under its machine.
+
+### 2026-12: in short
+
+Measured on 2026-12-12, from 05:52 to 06:26 UTC, in one session, with the three builds run one after the other in rounds.
+The ratios and rules are those of the 2026-11 section: above 1 means that 0.1.2 is faster, and each figure is a median
+with the lowest and highest run, or round, in brackets.
+
+- **0.1.2 against v0.1.1.** By the protocol's rule (all three rounds of 0.1.2 on one side of all three of v0.1.1's, and
+  the medians at least 3% apart), 0.1.2 is faster on `readseq` (1.71 in the first pass, 1.62 after a compaction),
+  `seekrandom` (1.16, 1.12) and, after a compaction, `readmissing` (1.06). `readrandom` in both passes (1.01, 1.02) and
+  `readmissing` in the first pass (1.03, whose rounds separate but by less than 3%) are not distinguishable from
+  run-to-run variation. Unlike on the M2, the random writes moved: `fillrandom` 1.22 and `overwrite` 1.30 when the last
+  write returned (1.22 and 1.27 settled); `fillseq` did not (1.01).
+- **Against LevelDB.** shale is faster on `readmissing`, 1.10 in the first pass and 1.90 after a compaction. LevelDB is
+  faster on every other row, and on none of them do the rounds of the two engines interleave: `readrandom` 0.47 and
+  0.50, `readseq` 0.42 and 0.58, `seekrandom` 0.23 and 0.49, and on the writes `fillseq` 0.96, `fillrandom` 0.93 and
+  `overwrite` 0.62 when the last write returned (0.97, 0.83 and 0.61 settled). No row is level with LevelDB.
+- **Compaction and the writes.** The compaction of the whole range before a compacted read took 8.99 to 9.23 s in v0.1.1
+  and 4.17 to 4.95 s in 0.1.2 (LevelDB 1.71 to 2.01 s). In every write run of A and W, v0.1.1 slowed its writers 1,003 to
+  2,036 times in `fillrandom` and 3,208 to 4,791 times in `overwrite`, and 0.1.2 560 to 1,276 and 1,101 to 2,759 times
+  (shale's `write_slowdowns` counter; LevelDB has none). This is the mechanism that section 9.1 of the 2026-11 protocol
+  found: a faster compaction keeps up with the writes. Whether it is the whole cause of the moved write rows was not
+  examined.
+- **No two levels.** No read row of any build shows two levels by the protocol's criterion: the largest gap between
+  neighbouring first-pass runs of a build is 1.8%. The write rounds of each build spread by 2.0% to 2.9% on `fillseq` and
+  6.4% to 12.0% on `fillrandom` and `overwrite` (the highest round over the lowest).
+- **`fillsync`** is a single run of each build: 866 ops/s for v0.1.1, 864 for 0.1.2 and 852 for LevelDB, a single-run
+  ratio of 1.01 to LevelDB.
+
+### 2026-12: side by side with the M2
+
+Each machine's own ratios, from its read and write rounds (the figure to quote on each). The M2's are those of the 2026-11
+section above. Ops/s are not compared between the machines.
+
+| row | M2: 0.1.2 / v0.1.1 | Linux: 0.1.2 / v0.1.1 | M2: 0.1.2 / LevelDB | Linux: 0.1.2 / LevelDB |
+| --- | ---: | ---: | ---: | ---: |
+| readrandom, first pass | 1.04 | 1.01 | 0.74 | 0.47 |
+| readmissing, first pass | 1.11 | 1.03 | 2.06 | 1.10 |
+| readseq, first pass | 1.97 | 1.71 | 0.68 | 0.42 |
+| seekrandom, first pass | 1.24 | 1.16 | 0.52 | 0.23 |
+| readrandom, compacted | 1.04 | 1.02 | 0.79 | 0.50 |
+| readmissing, compacted | 1.16 | 1.06 | 3.20 | 1.90 |
+| readseq, compacted | 1.98 | 1.62 | 0.89 | 0.58 |
+| seekrandom, compacted | 1.25 | 1.12 | 0.85 | 0.49 |
+| fillseq | 1.00 | 1.01 | 0.97 | 0.96 |
+| fillrandom | 1.18 | 1.22 | 0.98 | 0.93 |
+| overwrite | 1.09 | 1.30 | 0.81 | 0.62 |
+| fillseq, settled | 1.00 | 1.01 | 0.97 | 0.97 |
+| fillrandom, settled | 1.18 | 1.22 | 1.02 | 0.83 |
+| overwrite, settled | 1.26 | 1.27 | 0.83 | 0.61 |
+
+On both machines 0.1.2 is at least as fast as v0.1.1 on every row, and the read-path steps moved the same rows furthest,
+`readseq` and then `seekrandom`; on Linux each of those read gains is smaller, and the random writes gained more. On both machines shale is ahead of LevelDB on
+`readmissing` and behind it on `readrandom`, `readseq`, `seekrandom` and `overwrite`; on Linux it is less far ahead on
+`readmissing` and further behind on every one of the others. Why was not examined: this session ran no probes (section 1 of its protocol). One difference
+between the two sessions' databases is in the record. The shale database that the first pass reads has one level-0 table
+on this machine (its tree is 1/5/50/8) where the M2's had none (0/4/49/9), and shale has no seek compaction, so every
+first-pass read here positions in that table. The compacted pass reads 0/0/0/55 on both machines, and LevelDB is further
+ahead on Linux there too, so that table is not the whole of the difference.
+
+### 2026-12: what was measured
+
+**Machine.** A DigitalOcean CPU-Optimized Droplet of size `c-4` in region `sfo2`: an Intel Xeon Platinum 8168 at 2.70 GHz,
+4 dedicated vCPUs (one thread per core), 8 GB, Ubuntu 24.04.5 LTS, `uname -srm` `Linux 6.8.0-149-generic x86_64`. The
+databases were on the root filesystem, ext4 on a 50 GB virtual disk. The machine was created for this session and for one
+session of another project's benchmarks, which ran before this one and had ended when it began, and it was deleted
+afterwards. The whole record is section 1 of the evidence.
+
+**Builds.** As the protocol says: v0.1.1 (`9fefedf`) and 0.1.2 (`fd45d45`, the tag `v0.1.2`), each with the `tools/` of
+v0.1.2, whose SHA-256 is the one that every 2026-11 build had; LevelDB 1.23 built from the commit of its tag
+(`99b3c03`) in Release, shared, linked to none of snappy, tcmalloc and crc32c; Ubuntu's clang 18.1.3 with libstdc++ for
+all three; CMake 4.4.3. The driver checked all of it before the first run (section 4 of the evidence).
+
+**The session.** 40 runs of `shale_bench` (M, then A, B and W), from 05:52:35 to 06:26:40 UTC. Every run exited with
+status 0, none was run again, and none wrote to its standard error. The load average at the start of a run was 0.85 to
+1.94, so the quiet check never waited; the hypervisor took 0.0022% of the CPU time over the session. At the end both
+first-pass databases had the checksums they were recorded with.
+
+**Deviation.** One copy of the other project's result files over ssh, which took about one second (05:53:08 to 05:53:09),
+fell during the run `A writes v011` (05:53:04 to 05:54:41), whose figures are in the first table below. They are reported
+as they came out; the write figures to quote are those of the rounds, which no copy overlapped.
+
+**The trees.** Every first-pass read row of both shale builds began on 1/5/50/8 and left it as it was, and every
+compacted row began on and left 0/0/0/55. LevelDB's first-pass database is 0/6/35/67, and, as in 2026-11, LevelDB
+compacted during its first `readrandom`, which left 0/0/0/65 to 0/0/0/68; its compacted rows read 0/0/0/56.
+
+### 2026-12: results, the commands as given
+
+One run of each build (the median of its three repeats, with the lowest and highest repeat). The figure to quote for a
+read row or a write row is in the rounds, below.
+
+Writes, on an empty database, when the last write returned and settled:
+
+| benchmark | v0.1.1 ops/s | 0.1.2 ops/s | LevelDB ops/s | 0.1.2 / v0.1.1 | 0.1.2 / LevelDB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| fillseq | 383,089 (366,882 to 402,131) | 383,284 (371,730 to 403,806) | 407,808 (401,321 to 412,942) | 1.00 | 0.94 |
+| fillseq, settled | 376,570 (360,863 to 395,084) | 376,819 (365,555 to 396,667) | 400,442 (394,142 to 405,388) | 1.00 | 0.94 |
+| fillrandom | 187,123 (185,198 to 215,571) | 230,549 (227,970 to 243,452) | 285,062 (283,362 to 288,285) | 1.23 | 0.81 |
+| fillrandom, settled | 143,939 (142,931 to 164,018) | 191,524 (191,315 to 203,062) | 240,046 (239,490 to 255,783) | 1.33 | 0.80 |
+| fillsync | 866 (849 to 869) | 864 (845 to 868) | 852 (849 to 866) | 1.00 | 1.01 |
+| fillsync, settled | 866 (848 to 869) | 864 (845 to 868) | 852 (849 to 866) | 1.00 | 1.01 |
+| overwrite | 139,670 (138,329 to 143,691) | 182,315 (175,277 to 216,207) | 276,440 (264,571 to 293,228) | 1.31 | 0.66 |
+| overwrite, settled | 119,410 (117,709 to 124,793) | 153,743 (144,272 to 165,565) | 242,554 (233,356 to 252,449) | 1.29 | 0.63 |
+
+Reads, first pass (each build on a copy of its engine's first-pass database):
+
+| benchmark | v0.1.1 ops/s | 0.1.2 ops/s | LevelDB ops/s | 0.1.2 / v0.1.1 | 0.1.2 / LevelDB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| readrandom | 130,724 (130,603 to 130,962) | 133,335 (133,296 to 134,389) | 283,724 (258,893 to 283,965) | 1.02 | 0.47 |
+| readmissing | 1,248,951 (1,236,299 to 1,256,469) | 1,299,362 (1,284,235 to 1,308,042) | 1,136,331 (1,136,094 to 1,142,123) | 1.04 | 1.14 |
+| readseq | 1,917,953 (1,916,006 to 1,941,496) | 3,369,494 (3,329,445 to 3,371,385) | 8,046,699 (7,673,130 to 8,069,160) | 1.76 | 0.42 |
+| seekrandom | 55,138 (54,832 to 55,497) | 65,263 (65,094 to 65,295) | 271,972 (270,882 to 272,720) | 1.18 | 0.24 |
+
+The same, with `--compact_before_reads`:
+
+| benchmark | v0.1.1 ops/s | 0.1.2 ops/s | LevelDB ops/s | 0.1.2 / v0.1.1 | 0.1.2 / LevelDB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| readrandom | 138,169 (132,148 to 140,044) | 141,709 (137,510 to 142,154) | 280,598 (280,083 to 281,011) | 1.03 | 0.51 |
+| readmissing | 1,998,011 (1,983,730 to 2,018,285) | 2,193,324 (2,188,560 to 2,203,321) | 1,141,648 (1,076,491 to 1,143,017) | 1.10 | 1.92 |
+| readseq | 2,903,471 (2,879,240 to 2,937,129) | 4,680,351 (4,615,898 to 4,706,193) | 6,711,430 (6,010,291 to 6,783,711) | 1.61 | 0.70 |
+| seekrandom | 119,705 (119,401 to 121,159) | 133,177 (129,620 to 134,124) | 268,000 (266,989 to 270,726) | 1.11 | 0.50 |
+
+### 2026-12: the read rows in interleaved rounds
+
+Three rounds of the three builds, in the orders of section 4 of the protocol. The figure is the median of the three
+rounds' medians, with the lowest and highest round in brackets.
+
+First pass:
+
+| benchmark | v0.1.1 ops/s | 0.1.2 ops/s | LevelDB ops/s | 0.1.2 / v0.1.1 | 0.1.2 / LevelDB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| readrandom | 131,471 (131,431 to 133,099) | 132,457 (131,258 to 133,995) | 282,856 (279,401 to 287,074) | 1.01 | 0.47 |
+| readmissing | 1,241,113 (1,228,381 to 1,260,667) | 1,276,147 (1,268,950 to 1,303,208) | 1,155,456 (1,132,386 to 1,157,843) | 1.03 | 1.10 |
+| readseq | 1,962,409 (1,947,648 to 1,968,581) | 3,359,368 (3,357,523 to 3,377,278) | 7,996,269 (7,969,008 to 8,061,800) | 1.71 | 0.42 |
+| seekrandom | 55,701 (55,545 to 55,893) | 64,566 (64,551 to 64,854) | 276,360 (271,016 to 276,788) | 1.16 | 0.23 |
+
+Compacted before the reads:
+
+| benchmark | v0.1.1 ops/s | 0.1.2 ops/s | LevelDB ops/s | 0.1.2 / v0.1.1 | 0.1.2 / LevelDB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| readrandom | 138,847 (137,159 to 139,529) | 141,541 (141,488 to 141,931) | 283,964 (283,438 to 285,336) | 1.02 | 0.50 |
+| readmissing | 2,057,226 (2,021,914 to 2,071,114) | 2,185,700 (2,165,606 to 2,223,156) | 1,151,795 (1,086,160 to 1,159,472) | 1.06 | 1.90 |
+| readseq | 2,864,741 (2,864,676 to 2,922,713) | 4,634,118 (4,588,368 to 4,655,173) | 8,017,821 (8,008,513 to 8,030,061) | 1.62 | 0.58 |
+| seekrandom | 120,112 (118,622 to 120,740) | 134,191 (133,863 to 134,740) | 275,132 (274,722 to 275,442) | 1.12 | 0.49 |
+
+| row | 0.1.2 against v0.1.1 | 0.1.2 against LevelDB |
+| --- | --- | --- |
+| readrandom, first pass | not distinguishable from run-to-run variation (+0.8%, the rounds overlap) | 0.47; the rounds do not interleave |
+| readmissing, first pass | not distinguishable from run-to-run variation (+2.8%, the rounds separate by less than 3%) | 1.10; the rounds do not interleave |
+| readseq, first pass | moved (faster by 71.2%) | 0.42; the rounds do not interleave |
+| seekrandom, first pass | moved (faster by 15.9%) | 0.23; the rounds do not interleave |
+| readrandom, compacted | not distinguishable from run-to-run variation (+1.9%, the rounds separate by less than 3%) | 0.50; the rounds do not interleave |
+| readmissing, compacted | moved (faster by 6.2%) | 1.90; the rounds do not interleave |
+| readseq, compacted | moved (faster by 61.8%) | 0.58; the rounds do not interleave |
+| seekrandom, compacted | moved (faster by 11.7%) | 0.49; the rounds do not interleave |
+
+### 2026-12: the write rows in interleaved rounds
+
+The same three rounds for `fillseq`, `fillrandom` and `overwrite` on an empty database, each row given when the last
+write returned and settled; the rules are applied to each on its own.
+
+| benchmark | v0.1.1 ops/s | 0.1.2 ops/s | LevelDB ops/s | 0.1.2 / v0.1.1 | 0.1.2 / LevelDB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| fillseq | 372,958 (372,167 to 380,245) | 377,432 (370,134 to 380,929) | 391,346 (385,494 to 393,182) | 1.01 | 0.96 |
+| fillseq, settled | 366,775 (365,748 to 373,786) | 371,075 (364,025 to 374,454) | 384,291 (378,865 to 386,419) | 1.01 | 0.97 |
+| fillrandom | 195,339 (184,311 to 204,917) | 237,342 (219,989 to 242,513) | 255,738 (247,214 to 262,950) | 1.22 | 0.93 |
+| fillrandom, settled | 153,562 (146,097 to 153,636) | 187,577 (176,992 to 189,094) | 226,479 (220,712 to 231,090) | 1.22 | 0.83 |
+| overwrite | 131,809 (126,125 to 141,225) | 171,909 (164,681 to 182,170) | 279,296 (261,132 to 283,257) | 1.30 | 0.62 |
+| overwrite, settled | 114,815 (109,482 to 118,500) | 145,485 (136,261 to 155,389) | 239,371 (233,672 to 239,836) | 1.27 | 0.61 |
+
+| row | 0.1.2 against v0.1.1 | 0.1.2 against LevelDB |
+| --- | --- | --- |
+| fillseq | not distinguishable from run-to-run variation (+1.2%, the rounds overlap) | 0.96; the rounds do not interleave |
+| fillseq, settled | not distinguishable from run-to-run variation (+1.2%, the rounds overlap) | 0.97; the rounds do not interleave |
+| fillrandom | moved (faster by 21.5%) | 0.93; the rounds do not interleave |
+| fillrandom, settled | moved (faster by 22.1%) | 0.83; the rounds do not interleave |
+| overwrite | moved (faster by 30.4%) | 0.62; the rounds do not interleave |
+| overwrite, settled | moved (faster by 26.7%) | 0.61; the rounds do not interleave |
+
+### 2026-12: what these numbers do not say
+
+- They are one session on one Droplet. How much a second session on another Droplet of the same size would differ was not
+  measured.
+- They do not say why a row is what it is, beyond the counters that `shale_bench` writes: no probe ran, so no profile
+  share and no system-call count stands behind a "why" here.
+- They do not compare the two machines' speed. The machine, the operating system, the compiler and its standard library,
+  the filesystem, and how a database was copied (an APFS clone there, a plain copy here) all differ.
+
+### 2026-12: reproducing
+
+The scripts are the text of section 6 of [the protocol](benchmarks/2026-12-linux-c4-protocol.md), and the session ran
+them as written: `record.sh`, then `driver.sh` from the root of a checkout of the commit that merged the protocol, with
+`WORK` and `LEVELDB` set as section 2 says, after the two `build.sh` builds. The tables above are the medians and ranges of
+the JSON files, and the rules are those of section 6 of the 2026-11 protocol.
 
 ## 2026-10: the first measurement (history)
 
