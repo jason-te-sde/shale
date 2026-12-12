@@ -1,7 +1,7 @@
 # Benchmarks
 
-Two measurements of shale next to LevelDB on one machine, through the same workloads and the same code (`shale_bench`).
-The second, of 2026-11, is of the read path of 0.1.2 against v0.1.1 and LevelDB; the first, of 2026-10, is kept below as
+Three measurements of shale next to LevelDB, through the same workloads and the same code (`shale_bench`). The first two
+were made on one machine, an Apple M2. The second, of 2026-11, is of the read path of 0.1.2 against v0.1.1 and LevelDB; the first, of 2026-10, is kept below as
 it was written. The two were made on different versions of the operating system, so their figures are not comparable.
 
 A third, of 2026-12, ran the builds of 2026-11 once on a second machine, a Linux x86 server, under a protocol of its own;
@@ -585,18 +585,21 @@ with the lowest and highest run, or round, in brackets.
 - **Against LevelDB.** shale is faster on `readmissing`, 1.10 in the first pass and 1.90 after a compaction. LevelDB is
   faster on every other row, and on none of them do the rounds of the two engines interleave: `readrandom` 0.47 and
   0.50, `readseq` 0.42 and 0.58, `seekrandom` 0.23 and 0.49, and on the writes `fillseq` 0.96, `fillrandom` 0.93 and
-  `overwrite` 0.62 when the last write returned (0.97, 0.83 and 0.61 settled). No row is level with LevelDB.
+  `overwrite` 0.62 when the last write returned (0.97, 0.83 and 0.61 settled). No row is level with LevelDB: on the M2,
+  `fillseq` and `fillrandom` were level with it in the write rounds, and here they are behind it.
 - **Compaction and the writes.** The compaction of the whole range before a compacted read took 8.99 to 9.23 s in v0.1.1
   and 4.17 to 4.95 s in 0.1.2 (LevelDB 1.71 to 2.01 s). In every write run of A and W, v0.1.1 slowed its writers 1,003 to
   2,036 times in `fillrandom` and 3,208 to 4,791 times in `overwrite`, and 0.1.2 560 to 1,276 and 1,101 to 2,759 times
-  (shale's `write_slowdowns` counter; LevelDB has none). This is the mechanism that section 9.1 of the 2026-11 protocol
-  found: a faster compaction keeps up with the writes. Whether it is the whole cause of the moved write rows was not
-  examined.
+  (shale's `write_slowdowns` counter; LevelDB has none). That is the direction section 9.1 of the 2026-11 protocol found,
+  but here neither build keeps up: when the last write returned, v0.1.1 still owed 14 to 18 compactions in `fillrandom`
+  and 11 to 13 in `overwrite`, and 0.1.2 10 to 14 and 9 to 17, where on the M2 0.1.2 owed none after `overwrite`. Why
+  the write rows moved was not examined.
 - **No two levels.** No read row of any build shows two levels by the protocol's criterion: the largest gap between
-  neighbouring first-pass runs of a build is 1.8%. The write rounds of each build spread by 2.0% to 2.9% on `fillseq` and
-  6.4% to 12.0% on `fillrandom` and `overwrite` (the highest round over the lowest).
+  neighbouring first-pass runs of a build is 1.8%. When the last write returned, the write rounds of each build spread by
+  2.0% to 2.9% on `fillseq` and 6.4% to 12.0% on `fillrandom` and `overwrite` (the highest round over the lowest);
+  settled, by 4.7% to 6.8% on `fillrandom` and 2.6% to 14.0% on `overwrite`.
 - **`fillsync`** is a single run of each build: 866 ops/s for v0.1.1, 864 for 0.1.2 and 852 for LevelDB, a single-run
-  ratio of 1.01 to LevelDB.
+  ratio of 1.01 to LevelDB. v0.1.1's figure is from the run that the copy described under "Deviation" below overlapped.
 
 ### 2026-12: side by side with the M2
 
@@ -623,7 +626,8 @@ section above. Ops/s are not compared between the machines.
 On both machines 0.1.2 is at least as fast as v0.1.1 on every row, and the read-path steps moved the same rows furthest,
 `readseq` and then `seekrandom`; on Linux each of those read gains is smaller, and the random writes gained more. On both machines shale is ahead of LevelDB on
 `readmissing` and behind it on `readrandom`, `readseq`, `seekrandom` and `overwrite`; on Linux it is less far ahead on
-`readmissing` and further behind on every one of the others. Why was not examined: this session ran no probes (section 1 of its protocol). One difference
+`readmissing` and further behind on every one of the others, and `fillseq` and `fillrandom`, level with LevelDB on the M2,
+are behind it. Why was not examined: this session ran no probes (section 1 of its protocol). One difference
 between the two sessions' databases is in the record. The shale database that the first pass reads has one level-0 table
 on this machine (its tree is 1/5/50/8) where the M2's had none (0/4/49/9), and shale has no seek compaction, so every
 first-pass read here positions in that table. The compacted pass reads 0/0/0/55 on both machines, and LevelDB is further
@@ -647,9 +651,12 @@ status 0, none was run again, and none wrote to its standard error. The load ave
 1.94, so the quiet check never waited; the hypervisor took 0.0022% of the CPU time over the session. At the end both
 first-pass databases had the checksums they were recorded with.
 
-**Deviation.** One copy of the other project's result files over ssh, which took about one second (05:53:08 to 05:53:09),
-fell during the run `A writes v011` (05:53:04 to 05:54:41), whose figures are in the first table below. They are reported
-as they came out; the write figures to quote are those of the rounds, which no copy overlapped.
+**Deviation.** Two short ssh sessions from the controlling machine fell during runs. A status read shows as a second
+login in the uptime line recorded at 05:52:50, at the end of `M write shale` and the start of `M open shale`, which make the
+first-pass database and are not timed figures. One copy of the other project's result files, which took about one second
+(05:53:08 to 05:53:09, by the controlling machine's clock; the evidence file does not record it), fell during the run
+`A writes v011` (05:53:04 to 05:54:41), whose figures are in the first table below, `fillsync` among them. They are
+reported as they came out. The other write figures to quote are those of the rounds, which no ssh session overlapped.
 
 **The trees.** Every first-pass read row of both shale builds began on 1/5/50/8 and left it as it was, and every
 compacted row began on and left 0/0/0/55. LevelDB's first-pass database is 0/6/35/67, and, as in 2026-11, LevelDB

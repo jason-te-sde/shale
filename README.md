@@ -365,7 +365,8 @@ What each row is, how the engines were matched, and the write-amplification figu
 
 The same comparison was also run once on a Linux x86 server (4 dedicated vCPUs, Ubuntu 24.04, clang 18), where 0.1.2 is
 again faster than v0.1.1 on `readseq` and `seekrandom` and also on the random writes, and shale is again ahead of LevelDB
-on `readmissing` and behind it on the other rows. It is a separate measurement of a different machine, reported on its own
+on `readmissing` and behind it on `readrandom`, `readseq`, `seekrandom` and `overwrite`; unlike on the M2, it is also
+behind on `fillseq` and `fillrandom`. It is a separate measurement of a different machine, reported on its own
 in [docs/benchmarks.md](docs/benchmarks.md#2026-12-one-session-on-linux-x86); none of its figures is in this section.
 
 ## Bugs found while building it
