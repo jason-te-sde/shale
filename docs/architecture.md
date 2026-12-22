@@ -52,6 +52,11 @@ Every entry has a sequence number. An update does not replace the entry it super
 does not remove one: they are added next to it, and a read picks the newest entry it may see. That is
 what lets readers run with no lock against the writer, and what lets a snapshot read an older state.
 
+A table is written once and made whole before anything names it; the two files that grow, the log
+and the MANIFEST, only ever have a checksummed record appended, and `CURRENT` is replaced whole by a
+rename, with a checksum, never changed in place. A crash that cuts the last record of the log or the
+MANIFEST is told from damage when the database opens. That is what keeps the crash argument short.
+
 ## Layers
 
 ```

@@ -6,6 +6,7 @@ tested.
 
 ## Contents
 
+- [In short](#in-short)
 - [The layers](#the-layers)
 - [Running them](#running-them)
 - [The simulator](#the-simulator)
@@ -17,7 +18,43 @@ tested.
 - [The real crash test](#the-real-crash-test)
 - [Tests of the repository itself](#tests-of-the-repository-itself)
 - [CI and preflight](#ci-and-preflight)
+- [Bugs found while building it](#bugs-found-while-building-it)
 - [What the tests do not cover](#what-the-tests-do-not-cover)
+
+## In short
+
+1. Every write the database confirmed is still there after a crash. A deterministic simulator runs
+   the real engine over a filesystem that can lose power: it keeps the bytes that were synced and a
+   seeded prefix of the rest (so a file is cut at a seeded byte), keeps only a seeded in-order prefix
+   of the directory changes (new files, renames, removals) that were never synced, kills the process,
+   fails calls, and flips bits in what is read. After every step it compares the database with a
+   reference model, and after every reopen it requires the recovered state to be the state after some
+   prefix of the acknowledged writes, at least as long as the last synced one, with no half-applied
+   batch. [`tests/sim/sim_test.cc`](../tests/sim/sim_test.cc),
+   [`tests/testkit/simulator.h`](../tests/testkit/simulator.h),
+   [the contract](design/0004-durability.md), and a real `kill -9` of a real process on a real
+   filesystem, 200 rounds in CI: [`tools/shale_crashtest.cc`](../tools/shale_crashtest.cc).
+2. A whole run, compaction timing included, is a function of one integer. All I/O goes through an
+   injected `Env` and all background work through an injected `Scheduler`; the decisions of the engine
+   are made by a pure core that cannot touch the world. A bug that seed 2240 found yesterday is found
+   by seed 2240 tomorrow, and a test asserts that one seed gives the same trace digest twice and on
+   every toolchain that CI builds with. [`tests/sim/determinism_test.cc`](../tests/sim/determinism_test.cc),
+   [`tests/sim/regression_seeds.txt`](../tests/sim/regression_seeds.txt),
+   [ADR 0002](design/0002-pure-core-and-injected-env.md).
+3. The test suite can go red. Six deliberate flaws (skip the log sync, skip the directory sync, skip
+   the MANIFEST sync, drop tombstones too early, ignore snapshots in compaction, delete files a reader
+   still holds) are compiled in one at a time, and a CI job fails unless the simulator fails with an
+   invariant for each. [`scripts/run-flaws.sh`](../scripts/run-flaws.sh),
+   [the flaws and what caught them](#injected-flaws).
+4. The locking is checked by the compiler, the races by a tool, the decoders by a fuzzer. Clang's
+   thread-safety analysis runs with `-Werror` (and a test shows that it rejects an unguarded access),
+   ThreadSanitizer runs the test suite three times (the single-threaded simulator once),
+   AddressSanitizer and UndefinedBehaviorSanitizer run all of it, and six libFuzzer targets feed
+   garbage to the log reader, the block and table readers, the version edit decoder, the recovery of
+   the table set from `CURRENT` and a MANIFEST, and the whole database.
+   [`tests/compile_fail/`](../tests/compile_fail/),
+   [`tests/stress/concurrency_test.cc`](../tests/stress/concurrency_test.cc), [`fuzz/`](../fuzz/),
+   [ADR 0006](design/0006-concurrency-model.md).
 
 ## The layers
 
@@ -268,9 +305,10 @@ a compaction leaves a database that opens and holds everything it said it did, o
 - `tests/docs/operations_doc_test.cc`: the defaults, limits, properties and counters in
   [operations](operations.md) are what the code has, and an option or a property that is added to
   `options.h` or `db.h` and not to the guide fails the test.
-- `tests/docs/readme_test.cc` and `tests/tools/readme_transcript_test.sh`: the README's program is
-  `examples/quickstart.cc`, and its "Try it" transcript is what its commands print when they are run
-  again.
+- `tests/docs/readme_test.cc`: the README's program is `examples/quickstart.cc`, and its CMake lines
+  are lines of `examples/CMakeLists.txt`.
+- `tests/tools/transcript_test.sh`: the `shalectl` session in [operations](operations.md#a-session) is
+  what its commands print when they are run again.
 - `tests/compile_fail/`: Clang's thread-safety analysis rejects an unguarded access (the build is tested
   because the analysis could silently stop working).
 
@@ -301,6 +339,29 @@ alarm for a measurement that is empty or broken and for a large part of `src/` t
 run; it is not a target, and nobody should write a test to move the number. Branch coverage is reported
 and held to no floor: gcov counts the branches the compiler generates (in inlined standard-library code,
 for example) as well as the ones written in `src/`, so it reads lower than the line figure.
+
+## Bugs found while building it
+
+The simulator and reviews found real bugs in the engine while it was being built, and the crash test in CI
+found one after the first release. Each one is pinned by a test that fails without its fix.
+
+| Found by | The bug | Fixed in | Pinned by |
+| --- | --- | --- | --- |
+| the simulator, **seed 2240** | After a failed directory sync, the engine decided from a *misread* of `CURRENT` that it need not keep the new MANIFEST, deleted it, and the database could not be opened: `CURRENT` named a file that was gone. | [`cacf403`][cacf403] | seed 2240 in [`regression_seeds.txt`](../tests/sim/regression_seeds.txt); a test in [`version_set_test.cc`](../tests/db/version_set_test.cc) that fails without the fix |
+| the simulator, **seeds 185 and 191** | A bit flipped in the length of a log record in the last block made a whole record look like the torn tail a crash leaves. The reader stopped without a word and dropped the rest of the file: synced writes in a WAL, and the edits of flushes and compactions in a MANIFEST. About one run in 300. | [`89915a1`][89915a1] | seeds 185 and 191; [`log_test.cc`](../tests/io/log_test.cc) (all 16 bits of a length, 400 random flips, none silent) |
+| the review of the fix for seed 2240 | `CURRENT` had no checksum, so a flipped digit could select an *older* MANIFEST that was still in the directory, and the database would open an older version of itself silently. | [`d8c7e7b`][d8c7e7b] | [`version_set_test.cc`](../tests/db/version_set_test.cc): all 256 single-bit flips of a `CURRENT` are refused; [`db_recovery_test.cc`](../tests/db/db_recovery_test.cc) |
+| the simulator, comparing toolchains | The arena padded to `alignof(std::max_align_t)`, 8 on one compiler and 16 on another, so the same seed filled a memtable one write apart: a failure under one toolchain could pass under the other. | [`b082176`][b082176] | [`arena_test.cc`](../tests/util/arena_test.cc); the pinned digests of [`determinism_test.cc`](../tests/sim/determinism_test.cc) |
+| review of the open path | A lenient open took a transient read error for a defect in the log, succeeded, and then deleted that log and every later one. Now a read error fails `Open`, and what a lenient open drops is renamed to `.dropped`, never deleted except by `DestroyDB()`. | [`39793ad`][39793ad] | [`db_recovery_test.cc`](../tests/db/db_recovery_test.cc) (`LenientOpenSetsAsideTheLogWithTheDefectAndEveryLaterLog`, `AFailureAnywhereInALenientOpenLosesNeitherDataNorDroppedLogs`) |
+| review of the table reader | A read with `verify_checksums` off put the block it read into the cache that verifying readers share, and a later verifying read was served a block nothing had checked. | [`216e7fc`][216e7fc] | [`table_test.cc`](../tests/io/table_test.cc) (`UnverifiedReadDoesNotLeaveAnUnverifiedBlockInTheCache`) |
+| the real crash test, in CI on macOS 14, after 0.1.0 | A kill of the writer left its MANIFEST ending in 438 zero bytes, the edit it was appending, which the operating system had allotted and not written. The reader took the zeros for a damaged record and the database would not open. The simulator's filesystem left only clean prefixes, so it could not have found this. | [`88ef8f7`][88ef8f7] | the MANIFEST from CI in [`tests/db/regression`](../tests/db/regression/manifest-zero-tail); seeds 0 and 48, now that a simulated power loss can leave zeros; [`log_test.cc`](../tests/io/log_test.cc) |
+
+The commits are those of the milestone pull requests, which were squash-merged; the links open them on
+GitHub.
+
+The fuzz targets and the stress tests did not find an engine bug in the runs their commits record, and the
+real crash test found the one in the last row; the stress tests were shown to fail on engines that were
+broken on purpose in three ways, and the crash test fails on a database that it damages itself. That is
+evidence about those runs and not a proof, and [the next section](#what-the-tests-do-not-cover) says what is outside them.
 
 ## What the tests do not cover
 
@@ -352,7 +413,16 @@ The author's machine is a Mac (arm64) with Apple Clang, Homebrew Clang and GCC 1
   tests and ThreadSanitizer, which sample interleavings and do not enumerate them.
 - **The fuzzers are a smoke run** in CI, not a campaign.
 - **Performance regressions.** The benchmark job holds no number, because a shared runner is too noisy
-  for any to be held to. The figures in [benchmarks](benchmarks.md) were taken once, on one machine.
+  for any to be held to. The figures in [benchmarks](benchmarks.md) come from three sessions on two
+  machines, and each session was run once.
 
 If you find a way to break the engine that these tests could not have shown, that is a gap in this list:
 see [CONTRIBUTING](../CONTRIBUTING.md) for how to report it and how to turn it into a seed or a test.
+
+[216e7fc]: https://github.com/jason-te-sde/shale/commit/216e7fca4ca3e22326ec97f062b00308df9a4475
+[39793ad]: https://github.com/jason-te-sde/shale/commit/39793ada1cbde96f02a4011bd4abddf4bce2eb96
+[88ef8f7]: https://github.com/jason-te-sde/shale/commit/88ef8f759091f2b1b40d0c2368b7018420bc687b
+[89915a1]: https://github.com/jason-te-sde/shale/commit/89915a11fe4fc0b9c394960b096fef976f928463
+[b082176]: https://github.com/jason-te-sde/shale/commit/b0821763439d9306d7427686350ae8995f54d7d7
+[cacf403]: https://github.com/jason-te-sde/shale/commit/cacf403bbc7d37e67e02db58e74334de391a5ef9
+[d8c7e7b]: https://github.com/jason-te-sde/shale/commit/d8c7e7bd50067c4de9f259b5fc9facdda5ca1848
