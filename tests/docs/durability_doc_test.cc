@@ -1,7 +1,7 @@
 // Keeps the statement of the durability contract the same in every place that makes it, and the
 // tests that the documents name the tests that exist.
 //
-// The contract is written twice, in the README ("What it promises") and in ADR 0004, and the order
+// The contract is written twice, in the README ("Durability") and in ADR 0004, and the order
 // of syncs and the checks that back it are described in four more documents. A sentence that one of
 // them changed and the others did not is a reader told two things, and a test name that was changed
 // in the code and not in the document is a claim that nobody can check. So:

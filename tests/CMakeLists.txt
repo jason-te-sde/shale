@@ -265,13 +265,13 @@ if(SHALE_BUILD_TOOLS)
                    "$<TARGET_FILE:shale_bench>" "${_bench_leveldb_state}")
   set_tests_properties(shale_bench_workloads PROPERTIES TIMEOUT 300)
 
-  # The README's "Try it" is the output of its commands. This runs them again and compares, so that a
-  # change to what shalectl prints, or to which files an open makes, fails here and not in a reader's
-  # terminal.
-  add_test(NAME readme_transcript
-           COMMAND "${SHALE_BASH}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/readme_transcript_test.sh"
+  # The shalectl session in docs/operations.md is the output of its commands. This runs them again and
+  # compares, so that a change to what shalectl prints, or to which files an open makes, fails here and
+  # not in a reader's terminal.
+  add_test(NAME shalectl_transcript
+           COMMAND "${SHALE_BASH}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/transcript_test.sh"
                    "$<TARGET_FILE:shalectl>")
-  set_tests_properties(readme_transcript PROPERTIES TIMEOUT 120)
+  set_tests_properties(shalectl_transcript PROPERTIES TIMEOUT 120)
 
   # The LevelDB engine is tested where it is built, which is where LevelDB is installed and the
   # benchmarks are asked for: not in CI.

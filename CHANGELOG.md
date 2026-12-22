@@ -13,6 +13,12 @@ a minor release may change the API.
   under a protocol merged before the run, with every JSON file and the evidence under `docs/benchmarks/2026-12-linux-c4*`
   and its own section in `docs/benchmarks.md`.
 
+### Changed
+
+- The README is shorter. The `shalectl` session moved to `docs/operations.md`, and the test that runs it again
+  moved with it (`tests/tools/transcript_test.sh`, the CTest test `shalectl_transcript`); the list of bugs found moved
+  to `docs/testing.md`.
+
 ## [0.1.2] - 2026-11-23
 
 No file the engine writes has changed, and the table format version is the same. The figures below are from [the 2026-11 measurement](docs/benchmarks.md#2026-11-the-read-path-012),
